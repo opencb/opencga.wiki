@@ -66,6 +66,14 @@ Only for very small files, to edit txt files or similar.
 
 -->
 ##### File life cycle
+Several changes have been made on the file life cycle between v0.5.0 and v0.6.0. Due to the v0.6.0 still is under development, more changes may happen.
+
+ * v0.6-SNAPSHOT **Under development**
+
+<a href="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" width="80%">
+
+ * v0.5.0
 
 <a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" width="80%">

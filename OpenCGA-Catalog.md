@@ -78,10 +78,13 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 <a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" width="80%">
 
-<!--
 ### Job tracker
 
--->
+##### Job life cycle
+
+<a href="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png" width="80%">
+</a>
 
 ### Sample annotation
 

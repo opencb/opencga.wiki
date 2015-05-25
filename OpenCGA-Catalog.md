@@ -76,29 +76,64 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 <img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" onload="this.width*=0.7;this.onload=null;">
 
 
- * **Staged**              File entry has been created in catalog, but file is not ready. Has not related file.
- * **Ready**               The file is correctly tracked.
- * **Missing**             File is not accessible from catalog.
- * **Trashed**             File marked for deletion. Will be deleted by the daemon.
- * **Deleted**             File no longer exists. Completely removed from the file system, but the file entry will remain.
+ * **STAGED**              File entry has been created in catalog, but file is not ready. Has not related file.
+ * **READY**               The file is correctly tracked.
+ * **MISSING**             File is not accessible from catalog.
+ * **TRASHED**             File marked for deletion. Will be deleted by the daemon.
+ * **DELETED**             File no longer exists. Completely removed from the file system, but the file entry will remain.
 
- * **Untracked**           The file is in the study folder, but doesn’t have a file entry in Catalog. This is not a real Catalog state because the files in this "status" are those without a file entry in Catalog (therefore, without status field). 
+ * **UNTRACKED**           The file is in the study folder, but doesn’t have a file entry in Catalog. This is not a real Catalog state because the files in this "status" are those without a file entry in Catalog (therefore, without status field). 
 
 
 ###### v0.5.0
 
 Historical states, not longer in usage:
 
- * **Indexing**       	File is being indexed by OpenCGA-Storage.
- * **Uploading**       	File is being uploaded.  See “uploading files”. Replaced by **Staged**
- * **Uploaded**        	File uploaded but not completely reassembled. Replaced by **Staged**
- * **Deleting**         File marked for deletion. Will be deleted by the daemon.  Replaced by **Trashed**.
+ * **INDEXING**       	File is being indexed by OpenCGA-Storage. Removed in v0.6.0
+ * **UPLOADING**       	File is being uploaded.  See “uploading files”. Replaced by **STAGED**
+ * **UPLOADED**        	File uploaded but not completely reassembled. Replaced by **STAGED**
+ * **DELETING**         File marked for deletion. Replaced by **TRASEHD**.
  
 <a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" onload="this.width*=0.7;this.onload=null;">
 
-##### 
-##### 
+##### Upload files
+
+:construction: The uploading process is designed to upload files using the REST API ...
+
+##### Link external files
+
+To synchronize a single file into Catalog without moving or coping it to a specific folder, the file have to be “_linked_” externally. With this action, the file entry will contain a URI to the external file. If the file pointed by the URI disappears (being moved, renamed, or deleted), the linked file status will change to **MISSING**. 
+
+Deleting an external file will only delete the file entry, and will never delete the external file.
+
+If a file externally synchronized if renamed or moved in Catalog won’t rename the original file name or position.
+
+##### Check files in study folder
+
+The study file checking performs two actions. 
+
+First, for each **READY**, **MISSING** and **TRASHED** file in the study, checks if the file is accessible. 
+Each **READY** file that loses the file tracking will be set to MISSING, and for those MISSING files that are newly accessible, will be set to **READY**.
+
+The second operation will be the scan of the study folder, in order to find **UNTRACKED** files. This files will be reported, but not added to Catalog.
+
+##### Resync study
+
+If new files appear in the study folder, instead of adding each file manually one by one, the whole study can be synchronized. By doing this action, all the **UNTRACKED** files inside the study folder will be registered in Catalog.
+
+##### Moving files
+##### Index in OpenCGA-Storage
+##### Deleting
+
+The file deletion is made by two steps. First, the file is sent to the trash, renaming it to `.deleted_<date>_<file-name>` and the status to **TRASHED**. The trash is an intermediate status where files can be recovered ([#131](https://github.com/opencb/opencga/issues/131)) or purged. When the file is trashed, a deletion date can be specified. 
+
+The daemon will work as a _garbage collector_, checking for each trashed file if the deletion date has expired. When this happens, the daemon will remove the file from the file system and change the file status to **DELETED**.
+
+:construction: A **TRASHED** file which loses the file tracking, will change its status to **DELETED**.
+Deleting an external file will never delete the original file.
+
+:construction: _Optionally, a file can be can be locked to avoid deletions. To delete this files, first, the lock have to be opened. –DforceDelete=true to delete._
 
 
 ### Job tracker

@@ -76,13 +76,13 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 <img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" onload="this.width*=0.7;this.onload=null;">
 
 
- * **Staged**              	File entry has been created in catalog, but file is not ready. The file entry is “empty”.
- * **Ready**               	The file is correctly tracked.
- * **Missing**             	File is not accessible from catalog.
- * **Trashed**            	File marked for deletion. Will be deleted by the daemon.
- * **Deleted**            	File no longer exists. Completely removed 
+ * **Staged**              File entry has been created in catalog, but file is not ready. Has not related file.
+ * **Ready**               The file is correctly tracked.
+ * **Missing**             File is not accessible from catalog.
+ * **Trashed**             File marked for deletion. Will be deleted by the daemon.
+ * **Deleted**             File no longer exists. Completely removed from the file system, but the file entry will remain.
 
- * **Untracked**       	The file is in the study folder, but doesn’t have a file entry in Catalog. 
+ * **Untracked**           The file is in the study folder, but doesn’t have a file entry in Catalog. This is not a real Catalog state because the files in this "status" are those without a file entry in Catalog (therefore, without status field). 
 
 
 ###### v0.5.0
@@ -96,6 +96,9 @@ Historical states, not longer in usage:
  
 <a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" onload="this.width*=0.7;this.onload=null;">
+
+##### 
+##### 
 
 
 ### Job tracker

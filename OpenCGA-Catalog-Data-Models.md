@@ -217,11 +217,10 @@ Most relevant fields are:
   * `SEQUENCE`:
   * `NONE`:
 * _status_: File status. For more information, go to **[File life cycle](https://github.com/opencb/opencga/wiki/OpenCGA-Catalog#file-life-cycle)**. Accepted values: 
-  * `UPLOADING`: The file is being uploaded.
-  * `UPLOADED`: Whole file uploaded. It has to be moved to the final destination.
-  * `INDEXING`: The file is being indexed. _Removed at v0.6.0_
-  * `READY`: File is ready to use.
-  * `DELETING`: Deletion pending.
+  * `STAGED`: The file is being created.
+  * `READY`: File is ready to be used
+  * `MISSING`: Physical file is missing.
+  * `TRASHED`: Pending for deletion
   * `DELETED`: Deleted file. Irreversible deletion.
 * _jobId_ and _experimentId_: Specifies the source of the file. A file can be generated from a job or an experiment. 
 

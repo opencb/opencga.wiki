@@ -15,7 +15,7 @@ All this information can be store and retrieved using a Java or a RESTful web se
 In this section you can find a brief description of the most relevant entities. For more detailed information about the data models such as Java source code, examples or the JSON Schemas you can visit **[[OpenCGA Catalog Data Models]]** page.
 
 <a href="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png" onload="this.width*=0.7;this.onload=null;">
+<img src="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png" width="50%">
 </a>
 
 The most relevant entities in OpenCGA Catalog are:
@@ -73,7 +73,7 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 ###### v0.6-SNAPSHOT **Under development**
 
 <a href="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" onload="this.width*=0.7;">
+<img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" width="50%">
 
 
  * **STAGED**              File entry has been created in catalog, but file is not ready. Has not related file.
@@ -88,7 +88,7 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 ###### v0.5.0
 
 <a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" onload="this.width*=0.2;">
+<img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" width="20%">
 
 Historical states, not longer in usage:
 
@@ -142,13 +142,13 @@ Deleting an external file will never delete the original file.
 ##### Job life cycle
 
 <a href="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png"  onload="this.width*=0.7;this.onload=null;">
+<img src="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png"  width="50%">
 </a>
 
 ### Sample annotation
 
 <a href="https://www.lucidchart.com/publicSegments/view/554ca520-a564-494c-9321-0e7e0a004a17/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554ca520-a564-494c-9321-0e7e0a004a17/image.png" onload="this.width*=0.7;this.onload=null;">
+<img src="https://www.lucidchart.com/publicSegments/view/554ca520-a564-494c-9321-0e7e0a004a17/image.png" width="50%">
 </a>
 
 

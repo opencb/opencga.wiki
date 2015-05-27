@@ -73,7 +73,7 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 ###### v0.6-SNAPSHOT **Under development**
 
 <a href="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" onload="this.width*=0.7;this.onload=null;">
+<img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" onload="this.width*=0.7;">
 
 
  * **STAGED**              File entry has been created in catalog, but file is not ready. Has not related file.
@@ -87,6 +87,9 @@ Several changes have been made on the file life cycle between v0.5.0 and v0.6.0.
 
 ###### v0.5.0
 
+<a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" onload="this.width*=0.2;">
+
 Historical states, not longer in usage:
 
  * **INDEXING**       	File is being indexed by OpenCGA-Storage. Removed in v0.6.0
@@ -94,8 +97,6 @@ Historical states, not longer in usage:
  * **UPLOADED**        	File uploaded but not completely reassembled. Replaced by **STAGED**
  * **DELETING**         File marked for deletion. Replaced by **TRASEHD**.
  
-<a href="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554d31ad-d750-4d12-b2bf-270f0a00c2b4/image.png" onload="this.width*=0.7;this.onload=null;">
 
 ##### Upload files
 

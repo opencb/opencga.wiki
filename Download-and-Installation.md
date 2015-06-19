@@ -81,7 +81,7 @@ If the build process has gone well you should get an integrated help by executin
 
     ./bin/opencga.sh --help
 
-Head over [Command Line](https://github.com/opencb/opencga/wiki/Command-Line) for a further description of the CLI.
+Head over [Command Line](https://github.com/opencb/opencga/wiki/Command-Line) for a further description of the CLI, or [Indexing Variant Data](https://github.com/opencb/opencga/wiki/Indexing-Variant-Data) for a quick CLI-based tutorial.
 
 ### Web Services
 This is an optional interface to OpenCGA. If you want to use it, you have to install [Apache Tomcat](https://tomcat.apache.org/download-80.cgi) and deploy our `opencga.war`. To do this, just copy it from the compilation directory (where you downloaded the OpenCGA repo) into the Tomcat `webapps` directory:

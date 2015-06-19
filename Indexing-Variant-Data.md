@@ -13,7 +13,34 @@ OpenCGA provides two ways of indexing VCF data:
 2. OpenCGA Storage: this is a low level CLI completely independent of OpenCGA Catalog. You should use this one if you already have a metadata server and only needs a Storage Indexing capabilities.
 
 ###### OpenCGA Analysis and Catalog
-Work in progress, not ready yet.
+You have the complete description of OpenCGA command line interface at [Command Line](https://github.com/opencb/opencga/wiki/Command-Line), this is just a quick start example. First of all, you will need a user account. This user information will be only stored in your Catalog. For instance:
+
+    ./opencga.sh users create -u myuser -p mypass -e my@e.mail -n "my name"
+
+Then, you can organize your data in several projects, and several studies in each project. Here we only will have one of each:
+
+    ./opencga.sh projects create -a myproject -n "Default project" -d "First project created." -u myuser -p mypass
+    ./opencga.sh studies create -a mystudy --project-id myuser@myproject -n "Default study" -d "First study created." -u myuser -p mypass
+
+Now we can do the actual indexing. First, we have to tell Catalog where is the file we want to operate on:
+
+    ./opencga.sh files create  -u myuser -p mypass -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz  --study-id myuser@myproject/mystudy --bioformat VARIANT
+
+And ask for the indexation. If you have properly configured your storage engine (currently MongoDB or HBase) and want to do the transformation and load, you can go straight and do:
+
+    ./opencga.sh files index -u myuser -p mypass -id myuser@myproject/mystudy/ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz -Dannotate=false -- --include-genotypes --compress-genotypes
+
+if you also want to annotate the variants and compute statistics about the genotypes, run instead:
+
+    ./opencga.sh files index -u myuser -p mypass -id myuser@myproject/mystudy/ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz  -- --include-genotypes --compress-genotypes --calculate-stats
+
+Now your vcf should be indexed and ready to receive queries. You can do so with:
+
+    ./opencga.sh files info -id myuser@myproject/mystudy/ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz -u myuser -p mypass --output-format IDS > myfileid.txt
+    ./opencga-storage.sh fetch-variants -r 20:16050050-16050100 -a $(cat myfileid.txt) --database opencga_myuser_myproject
+
+We are currently working on what options should be the default ones, in order to allow using the CLI in the most intuitive way.
+
 
 ###### OpenCGA Storage
 :warning: This CLI is a low level CLI. Any metadata record must be done by the application.

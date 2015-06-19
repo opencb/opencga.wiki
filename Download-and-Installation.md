@@ -88,4 +88,4 @@ This is an optional interface to OpenCGA. If you want to use it, you have to ins
 
     cp opencga-server/target/opencga.war $(path_to_tomcat)/webapps
 
-`path_to_tomcat` is where you downloaded it, or probably `/var/lib/tomcat8` if you installed via apt-get. Then, you should be able to see the swagger page at `http://localhost:8080/opencga/`.
+`path_to_tomcat` is where you downloaded it, or probably `/var/lib/tomcat8` if you installed via apt-get. Then, you should be able to see the swagger page at `http://localhost:8080/opencga/`. See [Using RESTful web services](https://github.com/opencb/opencga/wiki/Using-RESTful-web-services) for a tutorial.

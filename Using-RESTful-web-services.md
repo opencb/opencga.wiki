@@ -25,7 +25,7 @@ and you will receive a `sessionId` that you have to use in the next requests:
 
 To create a project and a study:
 
-    http://localhost:8080/opencga/rest/projects/create?sid=FLAtBLi3HOzkwJoS9hLR&userId=myuser&name=project name&alias=myproject&description=This is my project&organization=This is my project organization
+    http://localhost:8080/opencga/rest/projects/create?userId=myuser&name=project name&alias=myproject&description=This is my project&organization=This is my project organization&sid=FLAtBLi3HOzkwJoS9hLR
+    http://localhost:8080/opencga/rest/studies/create?projectId=myuser@myproject&name=my study name&alias=mystudy&sid
 
-
- 
+     

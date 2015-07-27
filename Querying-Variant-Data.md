@@ -47,7 +47,8 @@ you can also add a list of genes:
 
 
 ###### Using variant annotation
-You can combine region filters and SIFT or PolyPhen2
+You can combine region filters and SIFT or PolyPhen2:
+
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2"
 
 or using both, here the ',' acts as a logical AND:

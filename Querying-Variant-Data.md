@@ -35,32 +35,33 @@ A session token will be stored in your home directory and used internally.
 ###### Using variant attributes
 Queries using several genomic regions, genes or SNP IDs will automatically be a logical OR:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --return-study STUDY_ID
 
 and for several regions separatting by ',':
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --return-study STUDY_ID
 
 you can also add a list of genes:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53 --return-study STUDY_ID
 
 
 ###### Using variant annotation
 You can combine region filters and SIFT or PolyPhen2:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2"
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2" --return-study STUDY_ID
 
 or using both, here the ',' acts as a logical AND:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5" --return-study STUDY_ID
 
 * To count the number of variants in a specific region:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-2000000 --protein-substitution "sift<0.2" --return-study STUDY_ID --count
 
 * Consequence type
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count
 
 ###### Sample genotype
+

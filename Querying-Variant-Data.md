@@ -65,3 +65,4 @@ or using both, here the ',' acts as a logical AND:
 
 ###### Sample genotype
 
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count`

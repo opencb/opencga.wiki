@@ -25,6 +25,7 @@ From the _$OPENCGA_HOME_ folder you can execute to see all the parameters:
     ./bin/opencga-storage.sh fetch-variants -h
 
 **NOTE**: for security reasons you need to login in OpenCGA if you want to use this CLI with a standard OpenCGA installation, this will guarantee you only access to the data you have permission, to login you only need to execute:
+
     ./bin/opencga.sh users login -u USER -p PASSWORD
 
 A session token will be stored in your home directory and used internally.

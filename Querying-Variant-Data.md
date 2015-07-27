@@ -30,11 +30,35 @@ From the _$OPENCGA_HOME_ folder you can execute to see all the parameters:
 
 A session token will be stored in your home directory and used internally.
 
-#### Some examples
+##### Example queries
 
-* To filter by region and SIFT
-    ./bin/opencga-storage.sh fetch-variants --database opencga_gel_100K_GENOMES_PROJECT --return-study 2 --region 22:1500000-20000000 --protein-substitution "sift<0.2"
+###### Using variant attributes
+Queries using several genomic regions, genes or SNP IDs will automatically be a logical OR:
+
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000
+
+and for several regions separatting by ',':
+
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000
+
+you can also add a list of genes:
+
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53
+
+
+###### Using variant annotation
+You can combine region filters and SIFT or PolyPhen2
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2"
+
+or using both, here the ',' acts as a logical AND:
+
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"
 
 * To count the number of variants in a specific region:
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study 2 --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count
-* 
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count
+
+* Consequence type
+
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count
+
+###### Sample genotype

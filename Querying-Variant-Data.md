@@ -35,7 +35,7 @@ A session token will be stored in your home directory and used internally.
 ###### Using variant attributes
 Queries using several genomic regions, genes or SNP IDs will automatically be a logical OR:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --return-study STUDY_ID`
 
 and for several regions separatting by ',':
 

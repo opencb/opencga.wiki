@@ -9,5 +9,31 @@ Both CLIs accept similar functionality and parameters for querying by variation 
 They can be found in _$OPENCGA_HOME/bin_ folder.
 
 ### Using _opencga-storage.sh_
+In version v0.6.0 this is the most complete way of querying data. This allows to query by:
+* genomic regions, gene and SNP IDs
+* query by variant annotation such as consequence types, conservations scores, polyphen, sift or population frequencies
+* sample genotypes
+* variant stats in the study
+* some basic aggregations such as ranks, group-by or counts
 
+All this filters can be combined. There are some query modifiers implemented:
+* skip and limit
+* count
 
+From the _$OPENCGA_HOME_ folder you can execute to see all the parameters:
+
+    ./bin/opencga-storage.sh fetch-variants -h
+
+**NOTE**: for security reasons you need to login in OpenCGA if you want to use this CLI with a standard OpenCGA installation, this will guarantee you only access to the data you have permission, to login you only need to execute:
+    ./bin/opencga.sh users login -u USER -p PASSWORD
+
+A session token will be stored in your home directory and used internally.
+
+#### Some examples
+
+* To filter by region and SIFT
+    ./bin/opencga-storage.sh fetch-variants --database opencga_gel_100K_GENOMES_PROJECT --return-study 2 --region 22:1500000-20000000 --protein-substitution "sift<0.2"
+
+* To count the number of variants in a specific region:
+    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study 2 --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count
+* 

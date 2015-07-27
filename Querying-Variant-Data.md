@@ -55,6 +55,7 @@ or using both, here the ',' acts as a logical AND:
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"
 
 * To count the number of variants in a specific region:
+
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count
 
 * Consequence type

@@ -46,23 +46,28 @@ There are some design decisions you must be aware of:
 ##### Example queries
 
 ###### Using variant attributes
-To fetach variatns for a specific region:
+To fetch variants for a specific region:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --return-study STUDY_ID`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000`
 
-and for several regions separating by ',':
+and for several regions separating them by ',':
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000`
 
 you can also add a list of genes:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53 --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53`
 
+Note: remember all regions and genes are always a logical OR.
+
+If you want SNV, INDELS or SV you can use --type parameter:
+
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME  --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --type INDEL`
 
 ###### Using variant annotation info
 You can combine region filters and SIFT or PolyPhen2:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2" --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2" --return-study STUDY_ID`
 
 or using both, here the ',' acts as a logical AND:
 
@@ -76,16 +81,19 @@ To query using Consequence Type terms from Sequence Ontology (SO), you can use t
 
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count`
 
-###### Sample genotype
-
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count`
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --region 1 --conservation "phastCons<0.1,phylop<0.2" --count`
-
-`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --sample-genotype "15:0/0;20:0/1,1/1" --limit 15`
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01" --count`
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01,1000GENOMES_phase_1:AFR<0.01" --count`
 
-./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --sample-genotype "15:0/0;20:0/1,1/1" --protein-substitution "sift<0.2,polyphen<0.5" --conservation "phastCons<0.1"
+###### Sample genotype
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --sample-genotype "15:0/0;20:0/1,1/1" --limit 15`
+
+###### Building more complex queries
+You can combine all the parameters above to execute more complex queries:
+
+./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 region 1:50000-3000000 --sample-genotype "15:0/0;20:0/1,1/1" --protein-substitution "sift<0.2,polyphen<0.5" --conservation "phastCons<0.1"

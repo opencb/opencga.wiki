@@ -33,14 +33,15 @@ A session token will be stored in your home directory and used internally by Ope
 #### Design considerations
 There are some design decisions you must be aware of:
 
-1. Comma character ',' is used in different places in the CLI, this ',' can take two different behaviours. If the comma is used to enumerate query values such as regions, genes, SO terms, ... then this behaves as a logical _OR_ as in _region 1:180000-1900000,1:200000-2100000_. But if comma is used to separate query fields such as _"sift<0.2,polyphen<0.5"_ then it acts as a logical _AND_.
+1. Comma character ',' is used in different places in the CLI, this ',' can take two different behaviours. If the comma is used to enumerate query values such as regions, genes, SO terms, ... then this behaves as a logical _OR_ as in _region 1:1800000-1900000,1:2000000-2100000_. But if comma is used to separate query fields such as _"sift<0.2,polyphen<0.5"_ then it acts as a logical _AND_.
 
 2. Independently where regions, genes or SNPs IDs are in the CLI they always behave as a logical _OR_. For instance in next CLI _region_ and _gene_ parameters act as a logical _OR_:
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2`
+
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:1800000-1900000,1:2000000-2100000 --gene BRCA2`
 
 3. For all the other CLI parameters a logical _AND_ is executed, so in next query only variants for the specified regions with a sift below 0.2 AND a polyphen score below 0.5 are returned:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5" --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:15000000-20000000 --protein-substitution "sift<0.2,polyphen<0.5" --return-study STUDY_ID`
 
 
 #### Example queries
@@ -48,30 +49,30 @@ There are some design decisions you must be aware of:
 ##### Using variant attributes
 To fetch variants for a specific region:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:15000000-20000000`
 
 and for several regions separating them by ',':
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:1800000-1900000,1:2000000-2100000`
 
 you can also add a list of genes:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 1:1800000-1900000,1:2000000-2100000 --gene BRCA2,TP53`
 
 Note: remember all regions and genes are always a logical OR.
 
 If you want SNV, INDELS or SV you can use --type parameter:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME  --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --type INDEL`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME  --return-study STUDY_ID --region 1:1800000-1900000,1:2000000-2100000 --type INDEL`
 
 ##### Using variant annotation info
 To query by SIFT or PolyPhen2 you use _--protein-substitution_:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2"`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:15000000-20000000 --protein-substitution "sift<0.2"`
 
 or using both, remember that here the ',' acts as a logical AND:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:15000000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"`
 
 To only count the number of variants remember you can always add _--count_:
 

@@ -108,3 +108,12 @@ variants which are 0/0 for sample 15 and 0/1 or 1/1 for sample 20 are returned (
 You can combine all the parameters above to execute more complex queries:
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 region 1:50000-3000000 --sample-genotype "15:0/0;20:0/1,1/1" --protein-substitution "sift<0.2,polyphen<0.5" --conservation "phastCons<0.1"`
+
+##### Some aggregations and rankings
+To group variants per gene or consequence type you can use _--group-by_ parameter:
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --region 1:1245816-3245819 --group-by gene`
+
+You can also rank genes or consequence type using _--rank_:
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --region 1:1245816-3245819 --rank gene`

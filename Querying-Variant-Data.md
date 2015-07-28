@@ -38,7 +38,7 @@ There are some design decisions you must be aware of:
 2. Independently where regions, genes or SNPs IDs are in the CLI they always behave as a logical _OR_. For instance in next CLI _region_ and _gene_ parameters act as a logical _OR_:
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2`
 
-3. For all the other CLI parameters a logical _AND_ is executed, so in:
+3. For all the other CLI parameters a logical _AND_ is executed, so in next query only variants for the specified regions with a sift below 0.2 AND a polyphen score below 0.5 are returned:
 
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5" --return-study STUDY_ID
 
@@ -46,11 +46,11 @@ There are some design decisions you must be aware of:
 ##### Example queries
 
 ###### Using variant attributes
-Queries using several genomic regions, genes or SNP IDs will automatically be a logical OR:
+To fetach variatns for a specific region:
 
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --return-study STUDY_ID`
 
-and for several regions separatting by ',':
+and for several regions separating by ',':
 
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --return-study STUDY_ID
 

@@ -16,7 +16,7 @@ In version v0.6.0 this is the most complete way of querying data. This allows to
 * variant stats in the study
 * some basic aggregations such as ranks, group-by or counts
 
-All this filters can be combined. There are some query modifiers implemented:
+All these filters can be combined. There are some query modifiers implemented:
 * skip and limit
 * count
 
@@ -28,7 +28,18 @@ From the _$OPENCGA_HOME_ folder you can execute to see all the parameters:
 
     ./bin/opencga.sh users login -u USER -p PASSWORD
 
-A session token will be stored in your home directory and used internally.
+A session token will be stored in your home directory and used internally by OpenCGA Storage.
+
+##### Design considerations
+There are some design decisions you must be aware of:
+1. Comma character ',' us used in different places in the CLI, and this can take two different behaviour. If comma is used to enumerate query values such as regions, genes, SO terms, ... then this behaves as a logical _OR_. But if comma is used to separate query fields such as _"sift<0.2,polyphen<0.5"_ then it acts as a logical _AND_.
+2. Independently where and how regions, genes or SNPs IDs are in the CLI they always behave as a logical _OR_. For instance in:
+
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2`
+
+_region_ and _gene_ parameter act as a logical _OR_.
+
+3. The rest of CLi parameters are always a logical AND, so in:
 
 ##### Example queries
 
@@ -46,7 +57,7 @@ you can also add a list of genes:
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2,TP53 --return-study STUDY_ID
 
 
-###### Using variant annotation
+###### Using variant annotation info
 You can combine region filters and SIFT or PolyPhen2:
 
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2" --return-study STUDY_ID
@@ -59,10 +70,18 @@ or using both, here the ',' acts as a logical AND:
 
     ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-2000000 --protein-substitution "sift<0.2" --return-study STUDY_ID --count
 
-* Consequence type
+To query using Consequence Type terms from Sequence Ontology (SO), you can use the terms at http://www.ensembl.org/info/genome/variation/predicted_data.html, use comma to add terms:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count`
 
 ###### Sample genotype
 
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count`
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --region 1 --conservation "phastCons<0.1,phylop<0.2" --count`
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --sample-genotype "15:0/0;20:0/1,1/1" --limit 15`
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01" --count`
+
+`./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01,1000GENOMES_phase_1:AFR<0.01" --count`

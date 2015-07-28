@@ -35,11 +35,8 @@ There are some design decisions you must be aware of:
 
 1. Comma character ',' us used in different places in the CLI, and this can take two different behaviour. If comma is used to enumerate query values such as regions, genes, SO terms, ... then this behaves as a logical _OR_. But if comma is used to separate query fields such as _"sift<0.2,polyphen<0.5"_ then it acts as a logical _AND_.
 
-2. Independently where and how regions, genes or SNPs IDs are in the CLI they always behave as a logical _OR_. For instance in:
-
+2. Independently where and how regions, genes or SNPs IDs are in the CLI they always behave as a logical _OR_. For instance in next CLI _region_ and _gene_ parameters act as a logical _OR_:
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 1:180000-1900000,1:200000-2100000 --gene BRCA2`
-
-_region_ and _gene_ parameter act as a logical _OR_.
 
 3. For all the other CLI parameters they are always a logical AND, so in:
 

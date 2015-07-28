@@ -18,7 +18,7 @@ In version v0.6.0 this is the most complete way of querying data. This allows to
 
 All these filters can be combined. There are some query modifiers implemented:
 * skip and limit
-* count
+* count: this can be added to **all** CLIs and return the number of results
 
 From the _$OPENCGA_HOME_ folder you can execute to see all the parameters:
 
@@ -65,27 +65,34 @@ If you want SNV, INDELS or SV you can use --type parameter:
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME  --return-study STUDY_ID --region 1:180000-1900000,1:200000-2100000 --type INDEL`
 
 ##### Using variant annotation info
-You can combine region filters and SIFT or PolyPhen2:
+To query by SIFT or PolyPhen2 you use _--protein-substitution_:
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2" --return-study STUDY_ID`
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2"`
 
-or using both, here the ',' acts as a logical AND:
+or using both, remember that here the ',' acts as a logical AND:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5" --return-study STUDY_ID
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-20000000 --protein-substitution "sift<0.2,polyphen<0.5"`
 
-* To count the number of variants in a specific region:
+To only count the number of variants remember you can always add _--count_:
 
-    ./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 22:1500000-2000000 --protein-substitution "sift<0.2" --return-study STUDY_ID --count
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 22:1500000-2000000 --protein-substitution "sift<0.2" --count`
 
 To query using Consequence Type terms from Sequence Ontology (SO), you can use the terms at http://www.ensembl.org/info/genome/variation/predicted_data.html, use comma to add terms:
 
 `./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count`
 
-`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --return-study STUDY_ID --count`
+And you can always combine parameters in a logical AND, so next query will return variants annotated with those SO terms in the specified region:
+
+`./bin/opencga-storage.sh fetch-variants --database DATABASE_NAME --return-study STUDY_ID --region 21:9411443-19411443 --consequence-type SO:0001623,SO:0001624 --count`
+
+To query using conservation scores you can use _--conservation_, next query use both PhastCons and Phylop in separated by ',', since they are different query fields the act as a logical AND:
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --region 1 --conservation "phastCons<0.1,phylop<0.2" --count`
 
+You can also query using population frequencies from 1000 Genome project, EVS and EXaC using _--population-freqs_ parameter:
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01" --count`
+
+or several populations together separated by comma, since they are different populations and query fields this is a logical AND:
 
 `./bin/opencga-storage.sh fetch-variants --database opencga_test_demo --return-study 2 --output-format json --population-freqs "1000GENOMES_phase_1:EUR<0.01,1000GENOMES_phase_1:AFR<0.01" --count`
 

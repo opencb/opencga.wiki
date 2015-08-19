@@ -10,6 +10,29 @@ To create an example user, request this URL:
 
     http://localhost:8080/opencga/rest/users/create?userId=myuser&name=myname&email=my@e.mail&organization=my organization&password=mypass
 
+and you will receive something like:
+```
+result": [
+    {
+        "id": "myuser",
+        "name": "myname",
+        "email": "my@e.mail",
+        "password": "mypass",
+        "organization": "my organization",
+        "role": "USER",
+        "status": "",
+        "lastActivity": "20150819165007169",
+        "diskUsage": -1,
+        "diskQuota": -1,
+        "projects": [ ],
+        "tools": [ ],
+        "sessions": [ ],
+        "configs": { },
+        "attributes": { }
+    }
+]
+```
+
 From now on, you must log in to manage your user:
 
     http://localhost:8080/opencga/rest/users/myuser/login?password=mypass
@@ -27,5 +50,56 @@ To create a project and a study:
 
     http://localhost:8080/opencga/rest/projects/create?userId=myuser&name=project name&alias=myproject&description=This is my project&organization=This is my project organization&sid=FLAtBLi3HOzkwJoS9hLR
     http://localhost:8080/opencga/rest/studies/create?projectId=myuser@myproject&name=my study name&alias=mystudy&sid
+```
+result": [
+{
+    "id": 1553,
+    "name": "project name",
+    "alias": "myproject",
+    "creationDate": "20150819165054",
+    "description": "This is my project",
+    "organization": "This is my project organization",
+    "status": "",
+    "diskUsage": 0,
+    "acl": [
+            {
+                "userId": "*",
+                "read": false,
+                "write": false,
+                "execute": false,
+                "delete": false
+            }
+        ],
+        "studies": [ ],
+        "attributes": { }
+    }
+]
 
+result": [
+    {
+        "id": 1554,
+        "name": "my study name",
+        "alias": "mystudy",
+        "type": "CASE_CONTROL",
+        "creatorId": "myuser",
+        "creationDate": "20150819165403",
+        "description": "",
+        "status": "active",
+        "lastActivity": "20150819165403",
+        "diskUsage": 0,
+        "cipher": "none",
+        "acl": [ ],
+        "experiments": [ ],
+        "files": [ ],
+        "jobs": [ ],
+        "samples": [ ],
+        "datasets": [ ],
+        "cohorts": [ ],
+        "variableSets": [ ],
+        "stats": { },
+        "attributes": { }
+    }
+]
+
+```
      

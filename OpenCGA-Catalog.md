@@ -33,8 +33,15 @@ Catalog uses a pluggable mechanism for authentication. Depending on the requirem
  * :construction: _LDAP_ :construction:
  * :construction: _Kerberos_ :construction:
 
-### Authorization
-Catalog defines a set of Access Control Lists in different elements, providing a full customizable authorization mechanism. The elements that contains ACLs are: Project, Study, File and Sample. These ACLs are hierarchically redden in order to determine the permission from a user over some data. The authorization for a specific action over an element requires that all the elements in the hierarchy accepts the action. Entries on the ACL of an element relates a specific user with the actions he can do. There is a special ACL entry (default) that is applied when do not exist an entry for a user. 
+### [[Authorization]]
+Catalog defines a set of groups of users for each Study and Access Control Lists in different resources, providing a full customizable authorization mechanism.
+The resources that can define an ACL are File and Sample. These ACLs are hierarchically redden in order to determine the permission from a user over some data. 
+
+Each entry of the ACL specify the actions that a set of users with an specific resource. This set of users can refer to a single user, a group of users, or other users.
+
+- `<userName>` will define the ACL for users
+- `@<groupName>` will define the ACL for groups
+- `*` will define the default ACL (others)
 
 
 ### File management

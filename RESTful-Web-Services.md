@@ -9,17 +9,17 @@ Where **_HOST_URL_** is as follows **http://bioinfodev.hpc.cam.ac.uk/opencga**
 
 Sections in braces are web service parameters, so they can be treated as variables.
 
-**Example:**  
+**Quick example:**  
 [`http://bioinfodev.hpc.cam.ac.uk:80/opencga/webservices/rest/v1/users/opencga/login?password=opencga`](http://bioinfodev.hpc.cam.ac.uk:80/opencga/webservices/rest/v1/users/opencga/login?password=opencga)
 
-As is explained later in this documentation, this RESTful WS will get all the information available for the gene BRCA2 in human using the latest version.
+As is explained later in this documentation, this RESTful web service will **_login_** user **_opencga_**.
 
 The available parameters are:
-* `version`: indicate the CellBase version to retrieve information from. More information [here](RESTful-web-services#version).
-* `species`: species to get information from. More information about the available species and assemblies [here](RESTful-web-services#species).
-* `category` and `subcategory`: these parameters must be specified depending on the nature of your input data. For example, if we want to query CellBase by a genomic region (e.g. 13:32889575-32889763) we should use the _genomic_ category and _region_ subcategory. More information [here](RESTful-web-services#category-and-subcategory).
-* `id`: the user query. More information [here](RESTful-web-services#id).  
-*`resource`: what the user want to retrieve from the `id`. More information [here](RESTful-web-services#resource).
+* **_version_**: indicates OpenCGA version to retrieve information from, data models and API may change between versions.
+* **_resource_**: specifies the data type of what the user want to retrieve in the _**id**_ field. This can be one of _users_, _projects_, _studies_, _files_, _jobs_, _individuals_, _samples_, _variables_, _cohorts_ or _tools_, more information [here](OpenCGA-Catalog-Data-Models).
+* **_id_**: the resource id we want to query.
+* **_endpoint_**: these parameters must be specified depending on the nature of your input data. For example, if we want to query CellBase by a genomic region (e.g. 13:32889575-32889763) we should use the _genomic_ category and _region_ subcategory. More information [here](RESTful-web-services#category-and-subcategory).
+* **_options_**: 
 
 
 ##### Version

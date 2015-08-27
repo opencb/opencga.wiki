@@ -19,7 +19,7 @@ The available parameters are:
 * **_resource_**: specifies the data type of what the user want to retrieve in the _**id**_ field. This can be one of _users_, _projects_, _studies_, _files_, _jobs_, _individuals_, _samples_, _variables_, _cohorts_ or _tools_, more information [here](OpenCGA-Catalog-Data-Models).
 * **_id_**: the resource id we want to query.
 * **_endpoint_**: these parameters must be specified depending on the nature of your input data. For example, if we want to query all files by a specific study (e.g. _1000genomes_) we should use the _studies_ resource and _files_ endpoint. More information [here](RESTful-Web-Services#resources-and-endpoints).
-* **_options_**: this query parameters can modify the behaviour of the query (_exclude_, _include_, _limit_, _skip_ and _count_) or add some filters to some specific endpoints to add useful functionality.
+* **_options_**: these query parameters can modify the behaviour of the query (_exclude_, _include_, _limit_, _skip_ and _count_) or add some filters to some specific endpoints to add useful functionality.
 
 
 ##### Version
@@ -31,16 +31,16 @@ There are 10 different resources implemented:
 
 |  Category  |  Description  |  Main Endpoints  |
 |---|---|---|
-| **_users_** | Different methods to work with _users_ | info, create, login, logout |
-| **_projects_** | _projects_ are defined for each user and contains _studies_  | Gene, SNP, Transcript, Protein, Xref, ...  |
-| **_studies_** | Regulatory category refers to all regulatory interactions involving transcription factors and microRNAs  | TFBSs, miRNAs  |
-| **_files_** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **jobs** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **individuals** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **samples** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **variables** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **cohorts** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
-| **tools** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **_users_** | Different methods to work with _users_ | info, create, login, logout, ... |
+| **_projects_** | _projects_ are defined for each user and contains _studies_  | info, create, studies, ...  |
+| **_studies_** | _studies_ are the main component of catalog, the can be shared and contain _files_, _samples_ and _jobs_ | info, create, files, samples, jobs, variants, alignments, groups, ... |
+| **_files_** | _files_ are added to the _study_ and can be indexed to be queried | info, create, index, share, ... |
+| **_jobs_** | _jobs_ are tool executions that can be queued | info, create, ...  |
+| **_individuals_** | _samples_ come from the _individuals_ | info, create, ... |
+| **_samples_** | _samples_ are each of the experiment samples, typically matches a NGS BAM file or VCF sample | info, create, annotate, share, ... |
+| **_variables_** | _variables_ annotate _samples_ with different information useful for data analysis | info, crate, ... |
+| **_cohorts_** | these model a group of _samples_ that share some common properties, these are used for data analysis | info, create, stats, samples, ... |
+| **_tools_** | bioinformatics _tools_ installed for data analysis | info, help, ...  |
 
 For more detailed information about _resources_, _endpoints_ and _options_ OpenCGA has been documented using [Swagger](http://swagger.io/) project, it is available at:
 

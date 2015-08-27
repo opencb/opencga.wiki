@@ -18,7 +18,7 @@ The available parameters are:
 * **_version_**: indicates OpenCGA version to retrieve information from, data models and API may change between versions.
 * **_resource_**: specifies the data type of what the user want to retrieve in the _**id**_ field. This can be one of _users_, _projects_, _studies_, _files_, _jobs_, _individuals_, _samples_, _variables_, _cohorts_ or _tools_, more information [here](OpenCGA-Catalog-Data-Models).
 * **_id_**: the resource id we want to query.
-* **_endpoint_**: these parameters must be specified depending on the nature of your input data. For example, if we want to query all files by a specific study (e.g. _1000genomes_) we should use the _studies_ resource and _files_ endpoint. More information [here](RESTful-web-services#resources-and-endpoints).
+* **_endpoint_**: these parameters must be specified depending on the nature of your input data. For example, if we want to query all files by a specific study (e.g. _1000genomes_) we should use the _studies_ resource and _files_ endpoint. More information [here](RESTful-Web-Services#resources-and-endpoints).
 * **_options_**: 
 
 

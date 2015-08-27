@@ -2,21 +2,43 @@
 * [[Home]]
 * [[Goals and Motivation]]
 * [[Architecture]]
+* [[Data Models]]
 * [[Releases and Downloads]]
 * [[Roadmap]]
 * [[Who is using OpenCGA]]
 * [[People and Thanks]]
 * [[About]]
 
-**Documentation**
+**OpenCGA**
+* [[Overview | OpenCGA Overview]]
 * [[OpenCGA Analysis]]
 * [[OpenCGA Catalog]]
 * [[OpenCGA Storage Engine]]
 * [[OpenCGA Server]]
 * [[Command Line]]
-* [[Data Models]]
 * [[RESTful web services]]
+* [[Tutorials]]
+ * [[Download and Installation]]
+ * [[Indexing Variant Data]]
+ * [[Querying Variant Data]]
+ * [[Variant Annotation]]
+ * [[Creating Variant Stats]]
+ * [[Using RESTful web services]]
 
+**OpenCGA Storage Engine**
+* [[Overview | OpenCGA Storage Overview]]
+* [[Pipelines]]
+* [[Events]]
+* [[Command Line]]
+* [[Tutorials]]
+ * [[Download and Installation]]
+ * [[Indexing Variant Data]]
+ * [[Querying Variant Data]]
+ * [[Variant Annotation]]
+ * [[Creating Variant Stats]]
+ * [[Creating a new Storage Engine plugin]]
+
+<!--
 **Tutorials**
 * [[Download and Installation]]
 * [[Indexing Variant Data]]
@@ -25,3 +47,4 @@
 * [[Creating Variant Stats]]
 * [[Creating a new Storage Engine plugin]]
 * [[Using RESTful web services]]
+-->

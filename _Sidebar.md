@@ -1,10 +1,9 @@
 **General**
 * [[Home]]
-* [[Goals and Motivation]]
 * [[Architecture]]
 * [[Data Models]]
-* [[Releases and Downloads]]
-* [[Roadmap]]
+* [[Releases and Roadmap]]
+* [[Download and Installation]]
 * [[Who is using OpenCGA]]
 * [[People and Thanks]]
 * [[About]]

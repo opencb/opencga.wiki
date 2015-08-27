@@ -20,7 +20,7 @@
 
 **OpenCGA Storage Engine**
 * [[Overview | OpenCGA Storage Overview]]
-* [[Pipelines]]
+* [[Indexing Pipelines]]
 * [[Events]]
 * [[Command Line]]
 * [[Tutorials | OpenCGA Storage Tutorials]]

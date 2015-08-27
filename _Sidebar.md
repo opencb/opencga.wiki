@@ -2,9 +2,9 @@
 * [[Home]]
 * [[Architecture]]
 * [[Data Models]]
-* [[Releases and Roadmap]]
-* [[Download and Installation]]
 * [[Who is using OpenCGA]]
+* [[Download and Installation]]
+* [[Releases and Roadmap]]
 * [[People and Thanks]]
 * [[About]]
 

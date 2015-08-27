@@ -10,7 +10,7 @@ Where **_HOST_URL_** is as follows **http://bioinfodev.hpc.cam.ac.uk/opencga**
 Sections in braces are web service parameters, so they can be treated as variables.
 
 **Quick example:**  
-[`http://bioinfodev.hpc.cam.ac.uk:80/opencga/webservices/rest/v1/users/opencga/login?password=opencga`](http://bioinfodev.hpc.cam.ac.uk:80/opencga/webservices/rest/v1/users/opencga/login?password=opencga)
+[`http://bioinfodev.hpc.cam.ac.uk/opencga/webservices/rest/v1/users/opencga/login?password=opencga`](http://bioinfodev.hpc.cam.ac.uk/opencga/webservices/rest/v1/users/opencga/login?password=opencga)
 
 As is explained later in this documentation, this RESTful web service will **_login_** user **_opencga_**.
 

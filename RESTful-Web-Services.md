@@ -23,14 +23,11 @@ The available parameters are:
 
 
 ##### Version
-Versions are numbered as _v1_, _v2_, _v3_, etc. At this moment the latest stable version is **_v3_**. However, the latest stable version will be always coded as **_latest_**.
+Versions are numbered as _v1_, _v2_, etc. At this moment we are heading to first stable version which is **_v1_**. However, when more versions are available in the future the latest stable version will be always coded as **_latest_**.
 
-##### Species
-A list of the species available for version v3 can be found [[here | species-list]]
-Use the abbreviated code to indicate the species. For example, **hsapiens** for _Homo sapiens_ or **mmusculus** for Mus musculus.
 
-##### Category and subcategory
-There are 4 main categories:
+##### Resources and Endpoints
+There are 10 different resources:
 
 |  Category  |  Description  |  Subcategories  |
 |:-:|---|---|

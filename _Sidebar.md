@@ -15,7 +15,7 @@
 * [[OpenCGA Storage Engine]]
 * [[OpenCGA Server]]
 * [[Command Line]]
-* [[RESTful web services]]
+* [[Using RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]
 
 **OpenCGA Storage Engine**

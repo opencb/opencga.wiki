@@ -2,10 +2,10 @@
 The general structure of a OpenCGA RESTful URL call is:
 
 ```
-http://HOST_URL/opencga/webservices/rest/{version}/{resource}/{id}/{endpoint}?{options}
+http://HOST_URL/webservices/rest/{version}/{resource}/{id}/{endpoint}?{options}
 ```
 
-Where **_HOST_URL_** is as follows **http://bioinfodev.hpc.cam.ac.uk/**
+Where **_HOST_URL_** is as follows **http://bioinfodev.hpc.cam.ac.uk/opencga**
 
 Sections in braces are web service parameters, so they can be treated as variables.
 

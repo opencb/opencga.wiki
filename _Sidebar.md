@@ -18,12 +18,6 @@
 * [[Command Line]]
 * [[RESTful web services]]
 * [[Tutorials]]
- * [[Download and Installation]]
- * [[Indexing Variant Data]]
- * [[Querying Variant Data]]
- * [[Variant Annotation]]
- * [[Creating Variant Stats]]
- * [[Using RESTful web services]]
 
 **OpenCGA Storage Engine**
 * [[Overview | OpenCGA Storage Overview]]
@@ -31,12 +25,6 @@
 * [[Events]]
 * [[Command Line]]
 * [[Tutorials]]
- * [[Download and Installation]]
- * [[Indexing Variant Data]]
- * [[Querying Variant Data]]
- * [[Variant Annotation]]
- * [[Creating Variant Stats]]
- * [[Creating a new Storage Engine plugin]]
 
 <!--
 **Tutorials**

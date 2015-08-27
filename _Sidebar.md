@@ -24,7 +24,7 @@
 * [[Pipelines]]
 * [[Events]]
 * [[Command Line]]
-* [[Tutorials]]
+* [[Tutorials | OpenCGA Storage Tutorials]]
 
 <!--
 **Tutorials**

@@ -19,7 +19,7 @@ The available parameters are:
 * **_resource_**: specifies the data type of what the user want to retrieve in the _**id**_ field. This can be one of _users_, _projects_, _studies_, _files_, _jobs_, _individuals_, _samples_, _variables_, _cohorts_ or _tools_, more information [here](OpenCGA-Catalog-Data-Models).
 * **_id_**: the resource id we want to query.
 * **_endpoint_**: these parameters must be specified depending on the nature of your input data. For example, if we want to query all files by a specific study (e.g. _1000genomes_) we should use the _studies_ resource and _files_ endpoint. More information [here](RESTful-Web-Services#resources-and-endpoints).
-* **_options_**: 
+* **_options_**: this query parameters can modify the behaviour of the query (_exclude_, _include_, _limit_, _skip_ and _count_) or add some filters to some specific endpoints to add useful functionality.
 
 
 ##### Version
@@ -27,14 +27,25 @@ Versions are numbered as _v1_, _v2_, etc. At this moment we are heading to first
 
 
 ##### Resources and Endpoints
-There are 10 different resources:
+There are 10 different resources implemented:
 
-|  Category  |  Description  |  Subcategories  |
-|:-:|---|---|
-| **Genomic** | Genomic category makes reference to genomic coordinates  | Position, Variant, Region  |
-| **Feature** | Feature category involve all elements which have a defined location on the genome and provides an easy way to retrieve cross references for an ID  | Gene, SNP, Transcript, Protein, Xref, ...  |
-| **Regulatory** | Regulatory category refers to all regulatory interactions involving transcription factors and microRNAs  | TFBSs, miRNAs  |
-| **Network** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+|  Category  |  Description  |  Main Endpoints  |
+|---|---|---|
+| **_users_** | Different methods to work with _users_ | info, create, login, logout |
+| **_projects_** | _projects_ are defined for each user and contains _studies_  | Gene, SNP, Transcript, Protein, Xref, ...  |
+| **_studies_** | Regulatory category refers to all regulatory interactions involving transcription factors and microRNAs  | TFBSs, miRNAs  |
+| **_files_** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **jobs** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **individuals** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **samples** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **variables** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **cohorts** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+| **tools** | Network category makes reference to all types of networks and pathways, including the protein interactome, the regulatory network and Reactome | Pathway  |
+
+For more detailed information about _resources_, _endpoints_ and _options_ OpenCGA has been documented using [Swagger](http://swagger.io/) project, it is available at:
+
+http://bioinfodev.hpc.cam.ac.uk/opencga/webservices/
+
 
 ##### Id
 This is the query parameter, it is the feature or term about we want to retrieve the information (__resource__). Its type must correspond with the __subcategory__.

@@ -2,7 +2,7 @@
 
 * [[Download and Installation]]
 * [[Indexing Variant Data]]
-* [[Querying Variant Data]]
+* [[Querying Variants using CLI]]
 * [[Variant Annotation]]
 * [[Creating Variant Stats]]
 * [[Using RESTful web services]]

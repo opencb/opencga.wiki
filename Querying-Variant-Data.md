@@ -17,7 +17,9 @@ There are some general rules that are applied for every case:
 
  1. Returned variants will match positively with all the filters, except with the positional filters. Variants will need to match with, at least, one positional filter (if any).
 
- 1. 
+ 1. When a filter accepts a set of values, they can be separated with:
+   * Comma `,`  : Which will define an `OR` operation between the separated elements
+   * Semicolon `;` : Which will define an `AND` operation between the separated elements
 
 ##### General filters
 

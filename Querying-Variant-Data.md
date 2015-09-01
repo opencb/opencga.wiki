@@ -10,7 +10,14 @@ There are defined an small set of READ-ONLY methods to achieve all the required 
  * **GroupBy & Rank** Group variants by some field and, optionally, creates a rank by number of variants.
  * **Frequency** Group variants by region and count. Useful to plot histograms.
 
-### Query filters
+### Query filters 
+A filter is a pair of `<key>, <value>`, where the keys are predefined, and the values are defined by the user, using an specific format.
+
+There are some general rules that are applied for every case:
+
+ 1. Returned variants will match positively with all the filters, except with the positional filters. Variants will need to match with, at least, one positional filter (if any).
+
+ 1. 
 
 ##### General filters
 

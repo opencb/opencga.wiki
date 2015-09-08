@@ -1,8 +1,16 @@
-### Overviwe
+### Overview
 
+### CLI Commands
 
-### CLI Parameters
+The Storage command line interface defines this set of commands:
 
+ * **index-variants**  Index variants file
+ * **fetch-variants**  Search over indexed variants
+ * **annotate-variants**  Create and load variant annotations into the database
+ * **stats-variants**  Create and load stats into a database.
+ * **create-accessions**  Creates accession IDs for an input file
+ * **index-alignments**  Index alignment file
+ * **fetch-alignments**  Search over indexed alignments
 
 ##### Dynamic parameters
 
@@ -11,7 +19,7 @@ Depending on the biotype (alignment or variant) and the selected storage engine,
 
 `-D<configuration-parameter-name>=<value>`
 
-### Storage Configuration file.
+### Storage Configuration file
 
 The file [`storage-configuration.yml`](https://github.com/opencb/opencga/blob/develop/opencga-storage/opencga-storage-core/src/main/resources/storage-configuration.yml) should be placed at `$OPENCGA_HOME/conf/`, and contains all configuration needed by OpenCGA-Storage. There are tree main blocks: `storageEngines`, `server` and `cellbase`.
 
@@ -34,4 +42,4 @@ Common options between all storage-engines for alignments are defined in [Alignm
 
 ##### Server configuration
 
-##### Cellbase configuration
+##### CellBase configuration

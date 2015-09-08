@@ -23,7 +23,7 @@
 * [[Indexing Pipelines]]
 * [[Querying Variant Data]]
 * [[Events]]
-* [[Command Line]]
+* [[Command Line | Storage Command Line]]
 * [[Tutorials | OpenCGA Storage Tutorials]]
 
 <!--

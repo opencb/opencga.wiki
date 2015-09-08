@@ -7,7 +7,7 @@
 ##### Dynamic parameters
 
 These parameters are not specified on the command line and will change internal configuration parameters. 
-Depending on the biotype (alignment or variant) and the selected storage engine, this parameters will be added to the redden [configuration file](storage-engines-configuration) in the options field.
+Depending on the biotype (alignment or variant) and the selected storage engine, this parameters will be added to the redden [configuration file](#storage-engines-configuration) in the options field.
 
 `-D<configuration-parameter-name>=<value>`
 

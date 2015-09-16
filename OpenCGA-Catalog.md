@@ -52,7 +52,7 @@ In order to preserve the consistency of the metadata over the set of files relat
 
  * Synchronizing a study directory. When creating a Study, a study location URI can be defined. At the creation process, Catalog scans the folder and records the information to start tracking files. Any modification of this directory (and subdirectories) without notify Catalog will create an inconsistent state of the metadata.
 
- * Synchronizing a single file. :construction: The most flexible (and expensive) way of synchronizing data is the single file tracking. Providing the URI for a file or directory, it can be **linked** into Catalog. The only restrictions over this way of synchronizing are: The file have to be accessible to Catalog, and, if the file is renamed, moved or modified, Catalog have to be notified (**relink**).
+ * Synchronizing a single file. The most flexible (and expensive) way of synchronizing data is the single file tracking. Providing the URI for a file or directory, it can be **linked** into Catalog. The only restrictions over this way of synchronizing are: The file have to be accessible to Catalog, and, if the file is renamed, moved or modified, Catalog have to be notified (**relink**).
 
 To specify the physical location of a file, Catalog uses URI. With the different data managers (**IOManager**), Catalog can manage resources under different file protocols (specified by the URI schema): `file://` (**PosixIOMAnager**), :construction: `hdfs://` (**HdfsIOManager**), :construction: `i://` (**IRodsIOManager**), ...
 
@@ -77,7 +77,7 @@ Catalog will contain a file entry for each tracked file from the study. Every fi
 
 Several changes have been made on the file life cycle between v0.5.0 and v0.6.0. Due to the v0.6.0 still is under development, more changes could happen.
 
-###### v0.6-SNAPSHOT **Under development**
+###### v0.6.0
 
 <a href="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/55521c1d-7498-4cac-b08a-743d0a00c0d0/image.png" width="50%">

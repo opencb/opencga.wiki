@@ -4,7 +4,7 @@ There are two different ways of querying indexed data in OpenCGA Storage using t
 * **opencga.sh**: a _top-level_ CLI for querying data using OpenCGA Catalog.
 * **opencga-storage.sh**: a _low-level_ CLI for querying data using variant attributes such as region, gene, annotation, stats or genotypes.
 
-Both CLIs implement similar functionality and parameters for query variants. The main difference between them is that top-level CLI makes use of _OpenCGA Catalog_ for implementing ACL-based (authentication and authorization) security and for making more complex queries by using sample annotations.
+Both CLIs implement similar parameters and functionality for querying variants. The main difference between them is that top-level CLI makes use of _OpenCGA Catalog_ for implementing ACL-based (authentication and authorization) security and for making more complex queries by using sample annotations.
 
 Both executables can be found in _$OPENCGA_HOME/bin_ folder.
 

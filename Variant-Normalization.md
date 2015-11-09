@@ -9,7 +9,7 @@ The number of possible combinations to represent the same genomic variant is non
 
 ### Steps
 
-The variant normalization perform different steps over each variant to make a full normalization. 
+The variant normalization focuses on different aspects of the variant representation to make a full normalization. 
 
 ##### Chromosome naming:
 
@@ -21,17 +21,17 @@ Due to there is not any standard for the chromosome naming, is common to see dif
 
 Reference and alternate trimming consists on removing the trailing (right trimming) and leading (left trimming) bases that are identical in both alleles.
 
-Left aligning a variant means shifting the start position of that variant to the left while keeping the same alleles till it is no longer possible to do so.
+Left aligning a variant means shifting the start position of that variant to the left while keeping the same alleles length till it is no longer possible to do so.
 
 
  * Right and Left trimming
 
 ```
-chr1   .   100     CTC     CCC
+chr1   100     CTC     CCC
 ```
 
 ```
-chr1   .   101     T       C
+chr1   101     T       C
 ```
 
  * Indels
@@ -40,22 +40,22 @@ Insertions and deletions are represented with empty alleles when are not mix wit
 
 Deletion of one base `T` at position 101
 ```
-chr1   .   100     AT      A
-chr1   .   101     TC      C
+chr1   100     AT      A
+chr1   101     TC      C
 ```
 
 ```
-chr1   .   101     T       -
+chr1   101     T       -
 ```
 
 Insertion of one `C` at position 201 (between 200 and 201)
 ```
-chr1   .   200     G       GC
-chr1   .   201     A       CA
+chr1   200     G       GC
+chr1   201     A       CA
 ```
 
 ```
-chr1   .   201     -       C
+chr1   201     -       C
 ```
 
  * Ambiguous trimming and left alignment
@@ -63,30 +63,57 @@ chr1   .   201     -       C
 It may happen, in case of deletion or insertion in sequences of repeated nucleotides, that determine the position of the variant is ambiguous. In this example we can find that there are three possible ways of normalize the variant:
 
 ```
-chr1   .   100     CTCTCA  CTCA
+chr1   100     CTCTCA  CTCA
 ```
 
 ```
-chr1   .   100     CT      -
-chr1   .   101     TC      -
-chr1   .   102     CT      -
-chr1   .   103     TC      -
+chr1   100     CT      -
+chr1   101     TC      -
+chr1   102     CT      -
+chr1   103     TC      -
 ```
 
 We guarantee the left alignment by performing first the right trimming. This variant will be normalized as:
 
 ```
-chr1   .   100     CT      -
+chr1   100     CT      -
 ```
 <!--
  * Other examples:
 
 ```
-chr1   .   100     ATC     ACCC
+chr1   100     ATC     ACCC
 ```
 
 ```
-chr1   .   102     T       CC
+chr1   102     T       CC
 ```
 -->
+
+##### Genotype encoding:
+
+
+ * Sort unphased genotype alleles
+ * Codify alleles
+
+```
+chr1   100     A       T      A/A    T/A    A/T    T|A    T/.
+```
+
+```
+chr1   100     A       T      0/0    0/1    0/1    1|0    ./1
+```
+
 ##### Multi-allelic split:
+
+ * Split multiallelic variants
+ * Modify genotypes
+
+```
+chr1   100     A       T,C    0/0    0/1    2/1
+```
+
+```
+chr1   102     A       T,C    0/0    0/1    2/1
+chr1   102     A       C,T    0/0    0/2    1/2
+```

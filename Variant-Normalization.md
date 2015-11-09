@@ -13,9 +13,11 @@ The variant normalization perform different steps over each variant to make a fu
 
 ##### Chromosome naming:
 
+Due to there is not any standard for the chromosome naming, is common to see different names for the same chromosome, depending on the used tools, by adding a prefix to the name. For example, we can see `chr[1-22,X,Y]` for the One Thousand Genomes Project. It is known that this is a chromosome, tt is no needed to add any prefix for each variant. The list of known chromosome prefixes are: _chrom_, _chrm_, _chr_ and _ch_.
+
 <!-- ##### Reference/alternate upper case: -->
 
-##### Trimming:
+##### Reference/Alternate Trimming:
 
 Simple trimming
 

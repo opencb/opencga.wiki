@@ -95,9 +95,9 @@ chr1   102     T       CC
 
 ##### Genotype encoding:
 
-There are, basically, two different ways of representing the genotype alleles, with or without the allele secuence. In the second way, instead of using the allele itself, is used the allele code. A 0 value represents the reference allele of the Variant, and any other value is a 1-based index into the alternate alleles. A dot value will represent a missing value.
+There are, basically, two different ways of representing the genotype alleles, with or without the allele sequence. In the second way, instead of using the allele itself, is used the allele code. A 0 value represents the reference allele of the Variant, and any other value is a 1-based index into the alternate alleles. A dot value will represent a missing value.
 
-Using an encoded version will allow to determine easily when a genotype is reference, homozigotus or heterozigotus.
+Using an encoded version will allow to determine easily when a genotype is reference, homozygous or heterozygous.
 
 <!--
 The second operation made to the

@@ -9,7 +9,7 @@ The number of possible combinations to represent the same genomic variant is non
 
 ### Steps
 
-The variant normalization focuses on different aspects of the variant representation to make a full normalization. 
+The variant normalization focuses on different aspects of the variant representation to make a full normalization.
 
 ##### Chromosome naming:
 
@@ -34,9 +34,9 @@ chr1   100     CTC     CCC
 chr1   101     T       C
 ```
 
- * Indels
+ * Indels and empty alleles
 
-Insertions and deletions are represented with empty alleles when are not mix with SNVs 
+Insertions and deletions are represented with empty alleles when are not mix with SNVs
 
 Deletion of one base `T` at position 101
 ```
@@ -58,9 +58,12 @@ chr1   201     A       CA
 chr1   201     -       C
 ```
 
+An Indel with SNVs are those that reference and alternative are not empty and with different size, like `100:ATC:GC` which will be normalized as `100:AT:G`
+
  * Ambiguous trimming and left alignment
 
-It may happen, in case of deletion or insertion in sequences of repeated nucleotides, that determine the position of the variant is ambiguous. In this example we can find that there are three possible ways of normalize the variant:
+It may happen, in case of deletion or insertion in a region of repeated nucleotides, that the trimming operation can be done in more than one way, and determine the position of the indel is ambiguous.
+In this example we can find that there are four possible ways of normalize the variant:
 
 ```
 chr1   100     CTCTCA  CTCA
@@ -92,6 +95,13 @@ chr1   102     T       CC
 
 ##### Genotype encoding:
 
+There are, basically, two different ways of representing the genotype alleles, with or without the allele secuence. In the second way, instead of using the allele itself, is used the allele code. A 0 value represents the reference allele of the Variant, and any other value is a 1-based index into the alternate alleles. A dot value will represent a missing value.
+
+Using an encoded version will allow to determine easily when a genotype is reference, homozigotus or heterozigotus.
+
+<!--
+The second operation made to the
+-->
 
  * Sort unphased genotype alleles
  * Codify alleles

@@ -152,7 +152,7 @@ Deleting an external file will never delete the original file.
 <img src="https://www.lucidchart.com/publicSegments/view/554fb52f-4bb0-450f-9354-63ad0a00de6b/image.png"  width="50%">
 </a>
 
-### Sample annotation
+### [[Sample annotation]]
 
 <a href="https://www.lucidchart.com/publicSegments/view/554ca520-a564-494c-9321-0e7e0a004a17/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554ca520-a564-494c-9321-0e7e0a004a17/image.png" width="50%">

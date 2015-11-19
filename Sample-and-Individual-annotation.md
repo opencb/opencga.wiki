@@ -48,6 +48,8 @@ One of the more useful features of Catalog is the sample and individual annotati
 
 #### 3- Update Annotations
 
+<!-- https://github.com/opencb/opencga/commit/062eb1ba5abf1f7a292c8fb6710f2272ac0e880d -->
+
 #### 4- Delete Annotations
 
 #### 5- Loading a Pedigree file

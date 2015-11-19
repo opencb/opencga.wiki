@@ -7,3 +7,4 @@
 * [[Creating Variant Stats]]
 * [[Using RESTful web services]]
 * [[Querying Variants using RESTful Web Services]]
+* [[Sample and Individual annotation]]

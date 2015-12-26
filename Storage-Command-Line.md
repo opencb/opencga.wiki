@@ -3,7 +3,7 @@ OpenCGA Storage implements a command line interface (CLI) to allow users to inte
 
 
 ### New CLI Commands
-The new Storage command line interface implements two levels: commands and subcommands. Main commands are _alignment_, _variant_, _feature_ and _server_ with their subcommands:
+The new Storage command line interface implements two levels: _commands_ and _subcommands_. Main commands are _alignment_, _variant_, _feature_ and _server_ with their subcommands:
 
 * **alignment**
  - **_index_**: BAM/CRAM files are indexed using _samtools_ by default, but some Storage plugins can use more advanced technologies such as Apache Hive

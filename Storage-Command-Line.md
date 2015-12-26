@@ -6,19 +6,19 @@ OpenCGA Storage implements a command line interface (CLI) to allow users to inte
 The new Storage command line interface implements two levels: commands and subcommands. Main commands are _alignment_, _variant_, _feature_ and _server_ with their subcommands:
 
 * alignment
- - index
- - query (old fetch-alignments):
- - analysis: QC, variant call, …
- - benchmark
+ - index: BAM/CRAM files are indexed using _samtools_ by default, but some Storage plugins can use more advanced technologies such as Apache Hive
+ - query (old fetch-alignments): this allows to execute queries implemented in AlignmentDBAdaptor such as region-based or by coverage
+ - stats: basic file statistics and coverage is calculated
+ - benchmark: executes the common framework implemented, this allows to study the indexing and query times across different plugin implementations
 
 * variant
- - index
- - query (old fetch-variants)
- - annotate
- - stats
+ - index: VCF/BCF (and gVCF) files are indexed using _tabix_ by default, but some Storage plugins can use more advanced technologies such as MongoDB and Apache HBase to provide a much more high-performance and scalable solution
+ - query (old fetch-variants): execute queries implemented in VariantDBAdaptor such as region-based or by variant annotation
+ - annotate: create and load the variant annotation from CellBase or Ensembl VEP, these are indexed with the data in _mongodb_ and _hadoop_ plugins
+ - stats: calculate variant and sample stats for different cohorts, these are indexed with the data in _mongodb_ and _hadoop_ plugins
  - sample: sample aggregation queries
- - ops: remove samples, …
- - benchmark
+ - admin: remove variants, samples, … from databases
+ - benchmark: executes the common framework implemented, this allows to study the indexing and query times across different plugin implementations
 
 * feature
  - index: GFF/BED files are indexed using _tabix_ by default, some plugins could override this and index in MongoDB or HBAse

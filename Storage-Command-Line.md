@@ -1,4 +1,33 @@
 ### Overview
+OpenCGA Storage implements a command line interface (CLI) to allow users to interact with the storage.
+
+
+### New CLI Commands
+The new Storage command line interface implements two levels: commands and subcommands. Main commands are _alignment_, _variant_, _feature_ and _server_ with their subcommands:
+
+* alignment
+ - index
+ - query
+ - analysis: QC, variant call, …
+ - benchmark
+
+* variant
+ - index
+ - query
+ - annotate
+ - stats
+ - sample: sample aggregation queries
+ - ops: remove samples, …
+ - benchmark
+
+* feature
+ - index
+ - query
+
+* server
+ - rest
+ - grpc
+
 
 ### CLI Commands
 

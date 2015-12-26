@@ -7,13 +7,13 @@ The new Storage command line interface implements two levels: commands and subco
 
 * alignment
  - index
- - query
+ - query (old fetch-alignments):
  - analysis: QC, variant call, …
  - benchmark
 
 * variant
  - index
- - query
+ - query (old fetch-variants)
  - annotate
  - stats
  - sample: sample aggregation queries
@@ -21,12 +21,12 @@ The new Storage command line interface implements two levels: commands and subco
  - benchmark
 
 * feature
- - index
- - query
+ - index: GFF/BED files are indexed using _tabix_ by default, some plugins could override this and index in MongoDB or HBAse
+ - query: to execute region-based queries
 
 * server
- - rest
- - grpc
+ - rest: a RESTful server using Jetty, starts at port 9090 by default
+ - grpc: a high-performance server using Protocol Buffer 3, starts at port 9091 by default
 
 
 ### CLI Commands

@@ -1,9 +1,9 @@
 ### Overview
 OpenCGA Storage (from v0.7+) implements two different command line interfaces (CLI) to allow users to easily work with the storage engines. These two CLIs are divided in _client_ and _server_ functionality and scripts:
-* **_client_**: allow to load, index and query data among other features. It is available in the script _opencga-storage.sh_ 
-* **_server_**: two different servers to query data have been implemented, first a standard RESTful web service using Jetty, second a server using new gRPC technology that offers a more high-performance and scalable solution
+* **_client_**: allow to load, index and query data among other specific features such as variant annotation. It is available in the script _opencga-storage.sh_ 
+* **_server_**: two different servers to query data have been implemented, first a standard RESTful web service using Jetty, second a server using new gRPC technology that offers a more high-performance and scalable solution. It is available in the script _opencga-storage-server.sh_ 
 
-The new Storage CLI has been implemented with two levels: _commands_ and _subcommands_
+Both Storage CLIs have been implemented with two levels: _commands_ and _subcommands_ to better organize functionality and provide specific parameters.
 
 ##### Client CLI
 The different available _commands_ are _feature_, _alignment_ and _variant_, and the subcommands are:

@@ -21,6 +21,7 @@ The different available _commands_ are _feature_, _alignment_ and _variant_, and
 * **variant**
  - **_index_**: VCF/BCF (and gVCF) files are indexed using _tabix_ by default, but some Storage plugins can use more advanced technologies such as MongoDB and Apache HBase to provide a much more high-performance and scalable solution
  - **_query_** (old fetch-variants): execute queries implemented in VariantDBAdaptor such as region-based or by variant annotation
+ - **_query-grpc_**: this gRPC client executes queries to a remote gRPC server
  - **_annotate_**: create and load the variant annotation from CellBase or Ensembl VEP, these are indexed with the data in _mongodb_ and _hadoop_ plugins
  - **_stats_**: calculate variant and sample stats for different cohorts, these are indexed with the data in _mongodb_ and _hadoop_ plugins
  - **_sample_**: sample-based aggregation queries

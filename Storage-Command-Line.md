@@ -42,6 +42,21 @@ The different available _commands_ are _rest_ and _grpc_, and the subcommands ar
  - **_status_**: prints some useful information about the server status
 
 
+### General considerations
+
+##### Dynamic parameters
+
+These parameters are not specified on the command line and will change internal configuration parameters. 
+Depending on the biotype (alignment or variant) and the selected storage engine, this parameters will be added to the redden [configuration file](#storage-engines-configuration) in the options field.
+
+`-D<configuration-parameter-name>=<value>`
+
+##### Storage Configuration file
+
+The file [`storage-configuration.yml`](https://github.com/opencb/opencga/blob/develop/opencga-storage/opencga-storage-core/src/main/resources/storage-configuration.yml) should be placed at `$OPENCGA_HOME/conf/`, and contains all configuration needed by OpenCGA-Storage. There are tree main blocks: `storageEngines`, `server` and `cellbase`.
+
+
+
 ### Old CLI Commands (v0.4-v0.6)
 
 The Storage command line interface defines this set of commands:

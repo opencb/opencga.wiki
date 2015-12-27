@@ -24,7 +24,7 @@ The new Storage command line interface implements two levels: _commands_ and _su
  - **_index_**: GFF/BED files are indexed using _tabix_ by default, some plugins could override this and index in MongoDB or HBAse
  - **_query_**: to execute region-based queries
 
-* **server**
+* **server** (maybe at different script)
  - **_rest_**: a RESTful server using Jetty, starts at port 9090 by default
  - **_grpc_**: a high-performance server using Protocol Buffer 3, starts at port 9091 by default
 

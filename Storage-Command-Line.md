@@ -1,9 +1,16 @@
 ### Overview
-OpenCGA Storage implements a command line interface (CLI) to allow users to interact with the storage.
+OpenCGA Storage (from v0.7+) implements two different command line interfaces (CLI) to allow users to easily work with the storage engines. These two CLIs are divided in _client_ and _server_ functionality and scripts:
+* **_client_**: allow to load, index and query data among other features. It is available in the script _opencga-storage.sh_ 
+* **_server_**: two different servers to query data have been implemented, first a standard RESTful web service using Jetty, second a server using new gRPC technology that offers a more high-performance and scalable solution
 
+The new Storage CLI has been implemented with two levels: _commands_ and _subcommands_
 
-### New CLI Commands
-The new Storage command line interface implements two levels: _commands_ and _subcommands_. Main commands are _alignment_, _variant_, _feature_ and _server_ with their subcommands:
+##### Client CLI
+The different available _commands_ are _feature_, _alignment_ and _variant_, and the subcommands are:
+
+* **feature**
+ - **_index_**: GFF/BED files are indexed using _tabix_ by default, some plugins could override this and index in MongoDB or HBase
+ - **_query_**: to execute region-based queries
 
 * **alignment**
  - **_index_**: BAM/CRAM files are indexed using _samtools_ by default, but some Storage plugins can use more advanced technologies such as Apache Hive
@@ -20,16 +27,22 @@ The new Storage command line interface implements two levels: _commands_ and _su
  - **_admin_**: remove variants, samples, … from databases
  - **_benchmark_**: executes the common framework implemented, this allows to study the indexing and query times across different plugin implementations
 
-* **feature**
- - **_index_**: GFF/BED files are indexed using _tabix_ by default, some plugins could override this and index in MongoDB or HBAse
- - **_query_**: to execute region-based queries
 
-* **server** (maybe at different script)
- - **_rest_**: a RESTful server using Jetty, starts at port 9090 by default
- - **_grpc_**: a high-performance server using Protocol Buffer 3, starts at port 9091 by default
+##### Server CLI
+The different available _commands_ are _rest_ and _grpc_, and the subcommands are:
+
+* **rest**
+ - **_start_**: start Jetty for RESTful web services at port 9090 by default
+ - **_stop_**: stop Jetty server
+ - **_status_**: prints some useful information about the server status
+
+* **grpc**
+ - **_start_**: start gRPC server at port 9091 by default
+ - **_stop_**: stop gRPC server
+ - **_status_**: prints some useful information about the server status
 
 
-### CLI Commands
+### Old CLI Commands (v0.4-v0.6)
 
 The Storage command line interface defines this set of commands:
 

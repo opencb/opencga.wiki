@@ -15,6 +15,7 @@
 * [[OpenCGA Catalog]]
 * [[OpenCGA Storage Engine]]
 * [[OpenCGA Server]]
+* [[Variant normalization]]
 * [[Command Line]]
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]

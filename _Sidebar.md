@@ -6,6 +6,7 @@
 * [[Download and Installation]]
 * [[Releases and Roadmap]]
 * [[People and Thanks]]
+* [[News]]
 * [[About]]
 
 **OpenCGA**

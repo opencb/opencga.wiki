@@ -4,11 +4,11 @@
 * [[Data Models]]
 * [[OpenCGA Analysis]]
 * [[OpenCGA Storage Engine]]
+* [[OpenCGA Server]]
 * [[Variant normalization]]
 
 **OpenCGA Catalog**
 * [[OpenCGA Catalog]]
-* [[OpenCGA Server]]
 * [[Command Line]]
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]
@@ -22,10 +22,10 @@
 * [[Tutorials | OpenCGA Storage Tutorials]]
 
 **About**
-* [[Who is using OpenCGA]]
 * [[Download and Installation]]
 * [[Releases and Roadmap]]
 * [[People and Thanks]]
+* [[Who is using OpenCGA]]
 * [[News]]
 * [[About]]
 

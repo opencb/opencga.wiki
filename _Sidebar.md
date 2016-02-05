@@ -2,14 +2,13 @@
 * [[Home]]
 * [[Architecture]]
 * [[Data Models]]
-
-**OpenCGA**
-* [[Overview | OpenCGA Overview]]
 * [[OpenCGA Analysis]]
-* [[OpenCGA Catalog]]
 * [[OpenCGA Storage Engine]]
-* [[OpenCGA Server]]
 * [[Variant normalization]]
+
+**OpenCGA Catalog**
+* [[OpenCGA Catalog]]
+* [[OpenCGA Server]]
 * [[Command Line]]
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]

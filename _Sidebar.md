@@ -13,7 +13,7 @@
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]
 
-**OpenCGA Storage Engine**
+**OpenCGA Storage**
 * [[Overview | OpenCGA Storage Overview]]
 * [[Indexing Pipelines]]
 * [[Querying Variant Data]]

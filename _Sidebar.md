@@ -2,12 +2,6 @@
 * [[Home]]
 * [[Architecture]]
 * [[Data Models]]
-* [[Who is using OpenCGA]]
-* [[Download and Installation]]
-* [[Releases and Roadmap]]
-* [[People and Thanks]]
-* [[News]]
-* [[About]]
 
 **OpenCGA**
 * [[Overview | OpenCGA Overview]]
@@ -27,6 +21,14 @@
 * [[Events]]
 * [[Command Line | Storage Command Line]]
 * [[Tutorials | OpenCGA Storage Tutorials]]
+
+**About**
+* [[Who is using OpenCGA]]
+* [[Download and Installation]]
+* [[Releases and Roadmap]]
+* [[People and Thanks]]
+* [[News]]
+* [[About]]
 
 <!--
 **Tutorials**

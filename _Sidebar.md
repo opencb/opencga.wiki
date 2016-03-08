@@ -8,7 +8,7 @@
 * [[Variant normalization]]
 
 **OpenCGA Catalog**
-* [[catalog_overview | Overview]]
+* [[Overview | OpenCGA Catalog]]
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]
 

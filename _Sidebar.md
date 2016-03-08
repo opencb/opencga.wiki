@@ -9,7 +9,6 @@
 
 **OpenCGA Catalog**
 * [[OpenCGA Catalog]]
-<!-- * [[Command Line]] -->
 * [[RESTful Web Services]]
 * [[Tutorials | OpenCGA Tutorials]]
 

@@ -14,9 +14,14 @@ All this information can be stored and retrieved using our Java and RESTful web 
 ### Data Models
 This section describes the most relevant entities. For more detailed information about the data models such as Java source code, examples or the JSON Schemas you can visit **[[OpenCGA Catalog Data Models]]** page.
 
+<!--
 <a href="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png" width="50%">
 </a>
+-->
+<a href="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png" width="50%">
+
 
 The most relevant entities in OpenCGA Catalog are:
 * User: Contains the data related to the user account.

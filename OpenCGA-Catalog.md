@@ -1,30 +1,31 @@
 ### Overview
-A genomic data analysis platform need to keep track of different resources such as metadata of files, sample annotations or jobs. **OpenCGA Catalog** aims to collect and integrates all the information needed for executing genomic analysis, this information is organized in five main entities: _users_, _studies_, _file_, _jobs_ and _samples_.
+A genomic data analysis platform need to keep track of different resources such as metadata of files, sample annotations or jobs. **OpenCGA Catalog** aims to collect and integrate all the information needed for executing genomic analysis. This information is organized in five main entities: _users_, _studies_, _file_, _jobs_ and _samples_.
 
 The main tasks of the Catalog are to provide:
-* Authentication and authorization to resources such as files or samples
-* Collaborative environment
-* File audit to keep track of files and metadata
-* Analysis and Jobs
-* Sample annotation
-* Security
+* Authentication and authorization to resources such as files or samples.
+* A collaborative environment.
+* File audit to keep track of files and metadata.
+* Analysis and Jobs.
+* Sample annotation.
+* Security.
 
-All this information can be store and retrieved using a Java or a RESTful web services API.
+All this information can be stored and retrieved using our Java and RESTful web services API.
 
 ### Data Models
-In this section you can find a brief description of the most relevant entities. For more detailed information about the data models such as Java source code, examples or the JSON Schemas you can visit **[[OpenCGA Catalog Data Models]]** page.
+This section describes the most relevant entities. For more detailed information about the data models such as Java source code, examples or the JSON Schemas you can visit **[[OpenCGA Catalog Data Models]]** page.
 
 <a href="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png" width="50%">
 </a>
 
 The most relevant entities in OpenCGA Catalog are:
-* User: Contains all the data related to a user account.
-* Project: Group of related studies.
-* Study: Main work space set. Contain files, jobs and samples.
-* File: Any submitted or generated file
-* Job: Analysis jobs executed with the files from the study.
-* Sample: Related with the files
+* User: Contains the data related to the user account.
+* Project: Contains information of a project, covering as many related studies as necessary.
+* Study: Main space set environment. Contain files, samples, individuals, jobs...
+* File: Information regarding a submitted or generated file.
+* Sample: Information regarding the sample. Closely related to file entity.
+* Individual: Contains the information regarding the individual from whom the sample has been taken.
+* Job: Job analysis launched using any of the files or samples.
 
 ### Authentication
 Catalog uses a pluggable mechanism for authentication. Depending on the requirements of the project and the configuration of the organization, the different pluggins available are:
@@ -34,21 +35,23 @@ Catalog uses a pluggable mechanism for authentication. Depending on the requirem
  * :construction: _Kerberos_ :construction:
 
 ### [[Authorization]]
-Catalog defines a set of groups of users for each Study and Access Control Lists in different resources, providing a full customizable authorization mechanism.
-The resources that can define an ACL are File and Sample. These ACLs are hierarchically redden in order to determine the permission from a user over some data. 
+Catalog defines a set of groups of users for each Study and Access Control Lists (ACL) in different resources, providing a fully customizable authorization mechanism.
 
-Each entry of the ACL specify the actions that a set of users with an specific resource. This set of users can refer to a single user, a group of users, or other users.
+The resources that can define an ACL are File, Sample and Project. These ACLs are hierarchically read in order to determine the permission from a user over some data. 
 
-- `<userName>` will define the ACL for users
-- `@<groupName>` will define the ACL for groups
-- `*` will define the default ACL (others)
+Each entry of the ACL specify the actions that a set of users can perform with an specific resource. This set of users can either refer to a single user, a group or others.
 
+- `<userName>` will define the ACL for a single user.
+- `@<groupName>` will define the ACL for a group of users.
+- `*` will define the default ACL for the rest of users for which no ACL was defined.
 
 ### File management
 
-In order to preserve the consistency of the metadata over the set of files related to a project or a study, Catalog have to be able to have access to files. The tracking can be done by different ways:
+To preserve the consistency of the metadata over the set of files related to a project or a study, Catalog must have access to the files. This tracking could be done in several ways:
 
- * Copy or Move data into the “Catalog main directory”, inside the specific study folder. From this moment, the data will be managed by Catalog, and all the file operations will be done by Catalog (move, renaming, etc…).
+ * Copy or move the data into the "Catalog main directory" using the OpenCGA Catalog command line. From that moment, the data will be fully managed by Catalog, e.g., move, renaming, ...
+
+<!-- TODO: Seguir editando x aqui -->
 
  * Synchronizing a study directory. When creating a Study, a study location URI can be defined. At the creation process, Catalog scans the folder and records the information to start tracking files. Any modification of this directory (and subdirectories) without notify Catalog will create an inconsistent state of the metadata.
 

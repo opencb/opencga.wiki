@@ -2,7 +2,7 @@
 
 In this section will be explained all the data models used in Catalog. 
 
-For more detailed information about the Java data models you can browse the **source code** at [**Java beans**](https://github.com/opencb/opencga/tree/feature/catalog/opencga-catalog/src/main/java/org/opencb/opencga/catalog/beans) or take a look at the [**JSON Schemas**](#json-schemas).
+For more detailed information about the Java data models you can browse the **source code** at [**Java beans**](https://github.com/opencb/opencga/tree/feature/catalog/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models) or take a look at the [**JSON Schemas**](#json-schemas).
 
 * [**User**](#user-and-project)
   * Project

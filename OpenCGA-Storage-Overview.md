@@ -15,6 +15,8 @@ There are an increasing number of biological formats supported by OpenCGA relate
 * Study oriented
 * Cohort definition
 
+[[More information | Variant Storage Engine]]
+
 VCF -(transform)-> avro -(load)-> DB
 
 Different vcf types:
@@ -36,8 +38,17 @@ Annotate variants using CellBase annotator. Can use other annotators like VEP.
 
  * Coverage calculation
  * Alignment stats
+
 ##### Sequence?
 
+
+### Multiple Storage Engine Implementations
+
+Based on a common definition of the Storage Engines, depending on the requirements and the resources of the study, there are multiple implementations using different technologies. This document specifies the core functionality that all the implementations must share. Technical details or customization parameters are explained in the plugin specific section.
+
+* [[OpenCGA Storage MongoDB]]
+* [[OpenCGA Storage Hadoop]]
+* [[Creating a new Storage Engine]]
 
 ### Pipeline 
 

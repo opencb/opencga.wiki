@@ -26,7 +26,7 @@ There are an increasing number of biological formats supported by OpenCGA relate
 
 #### Other
 
-* FastA
+* Sequence (fastA)
 * Feature formats (GFF, BED, BigWIG...)
 
 

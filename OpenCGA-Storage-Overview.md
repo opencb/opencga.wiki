@@ -39,8 +39,13 @@ Based on a common definition of the Storage Engines, depending on the requiremen
 
 
 
-### Storage Configuration
+### Configuration file
 
+All the configuration needed to work with is centralized in the `storage-configuration.yml` file, usually located in the configuration folder.
+
+This file contains the configuration for all the storage engines, the database connections and other cellbase and server information.
+
+In the [[Storage Configuration]] you can find an extended explanation of the file structure and all the parameters.
 
 ### REST/gRPC Servers
 

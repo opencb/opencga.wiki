@@ -17,12 +17,17 @@ There are an increasing number of biological formats supported by OpenCGA relate
 
 [[More information | Variant Storage Engine]]
 
-##### Alignments
+#### Alignments
 
  * Coverage calculation
  * Alignment stats
 
-##### Sequence?
+[[More information | Alignment Storage Engine]]
+
+#### Other
+
+* FastA
+* Feature formats (GFF, BED, BigWIG...)
 
 
 ### Multiple Storage Engine Implementations

@@ -1,3 +1,9 @@
+#:no_entry: OUTDATED :no_entry: 
+
+Go to [[OpenCGA Storage Overview]]
+
+***
+
 As many organizations involved in Big Data projects have done, we decided to use technologies such as Hadoop and MongoDB. Relatively small datasets can be stored in a Mongo-only backend, while those expecting a really high load of information could opt for a combination of both technologies, which we decided to name Monbase :)
 
 ### Mongo-only backend

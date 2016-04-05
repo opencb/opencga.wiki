@@ -62,8 +62,8 @@ For more detailed information about the Java data models you can browse the **so
   * [Individual](#sample)
 )-->
 
-##### Commons fields
-There are some fields that can be found in many of the different data models, these are:
+##### Common fields
+Fields that are common between data models are:
 * _id_: a numeric positive identifier which is unique in the whole Catalog. This _id_ can be used in the API and REST web services.
 * _attributes_: this field can be used by different applications using OpenCGA to store custom information, any well-formed JSON object is accepted.
 * _lastActivity_: this field reports when was the last time the data was updated, this is useful when updating a web client interface. 

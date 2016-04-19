@@ -6,12 +6,18 @@
 
 ``` json
 {
-  "_id" : "22_1234_A_T",
+  "_id" : "22_123456_A_T",
   "chromosome" : "1",
-  "start" : 1234,
-  "end" : 1234,
+  "start" : 123456,
+  "end" : 123456,
   "reference" : "A",
   "alternate" : "T",
+  "_at" : {
+    "chunkIds" : [
+       "22_123_1k",
+       "22_12_10k"
+    ]
+  }
   "studies" : [
     {
       "sid" : 3,

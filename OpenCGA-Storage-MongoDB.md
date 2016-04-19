@@ -58,7 +58,43 @@
 
   "annotation" : [ {
      "id" : "?",
-     "ct" : [ {  } ],
+     "ct" : [
+       {
+         "so" : [ 1628 ]
+       } , {
+         "so" : [ 1566 ]
+       }
+     ],
+     "cr_score" : [
+       {
+         "sc" : 0.8619999885559082,
+         "src" : "gerp"
+       } , {
+         "sc" : 0.004999999888241291,
+         "src" : "phastCons"
+       } , {
+         "sc" : 0.11299999803304672,
+         "src" : "phylop"
+       }
+     ],
+     "popFq" : [
+       {
+         "study" : "1000GENOMES_phase_3",
+         "pop" : "ALL",
+         "refFq" : 0.9986000061035156,
+         "altFq" : 0.0006000000284984708
+       } , {
+         "study" : "1000GENOMES_phase_3",
+         "pop" : "EAS",
+         "refFq" : 0.9970200061798096,
+         "altFq" : 0.0029800001066178083
+       } , {
+         "study" : "1000GENOMES_phase_3",
+         "pop" : "EUR",
+         "refFq" : 0.998009979724884,
+         "altFq" : 0
+       }
+     ],
      ...
   } ],
   "customAnnotation" : {

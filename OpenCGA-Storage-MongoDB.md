@@ -31,11 +31,6 @@
       ]
     } 
   ], 
-  "annotation" : [ {
-     "id" : "?",
-     "ct" : [ {  } ],
-     ...
-  } ],
   "stats" : [ {
       "sid" : 3,
       "cid": 6,
@@ -50,7 +45,15 @@
         "1|1" : 3,
         "0|1" : 4,
       }
-  } ]
+  } ],
+
+  "annotation" : [ {
+     "id" : "?",
+     "ct" : [ {  } ],
+     ...
+  } ],
+  "customAnnotation" : {
+  }
 }
 ```
 ### Alignment Storage

@@ -22,9 +22,11 @@
       },
       "files" : [ 
         { 
-           "fid" : 4, "attrs" : {}
+           "fid" : 4,
+           "attrs" : {}
         }, {
-           "fid" : 5, "attrs" : {} 
+           "fid" : 5,
+           "attrs" : {}
         }
       ]
     } 

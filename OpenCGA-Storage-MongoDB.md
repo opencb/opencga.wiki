@@ -33,14 +33,14 @@
      "id" : "?",
      "ct" : [ {  } ],
      ...
-  } ]
+  } ],
   "stats" : [ {
       "sid" : 3,
       "cid": 6,
       "maf": 0.00638977624475956,
       "mgf": 0,
       "mafAl": "T",
-      "mgfGf": "1|1,
+      "mgfGf": "1|1",
       "missAl": 0,
       "missGt": 0,
       "numGt": {

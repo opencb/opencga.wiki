@@ -12,12 +12,15 @@
   "end" : 123456,
   "reference" : "A",
   "alternate" : "T",
+  "length" : 1,
+  "type" : "SNV"
   "_at" : {
     "chunkIds" : [
        "22_123_1k",
        "22_12_10k"
     ]
   }
+
   "studies" : [
     {
       "sid" : 3,

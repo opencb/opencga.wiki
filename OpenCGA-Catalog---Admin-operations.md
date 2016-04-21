@@ -6,7 +6,7 @@
 
 ## Delete user
 
-* The user will be marked with the status deleted, so it will no longer be able to login or perform any more operations.
+* The user will be marked with the status **_Deleted_**, so it will no longer be able to login or perform any more operations.
 * All the documents the user might have in other collections, such as projects, studies, files, jobs... will be therefore deleted.
 
 ## Ban user

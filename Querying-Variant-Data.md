@@ -37,7 +37,7 @@ This general filters will match with fields from the VCF input files.
 | alternate | Matches with the alternate | List of values |
 | studies | Matches with variants that are in the specified studies | List of values. Accept negations. |
 | files |  |  |
-| genotype |  |  |
+| genotype | `{samp_1}:{gt_1}(,{gt_n});` | HG0097:0/0;HG0098:0/1,1/1 |
 | _qual_ | [PENDING] |  |
 | _filter_ | [PENDING] |  |
 | _info_ | [PENDING] |  |
@@ -63,26 +63,34 @@ This filters are related with the statistics from a specific study and cohort. K
 
 | Key | Description | 
 | --- | ----------- | 
-| maf |  | 
-| mgf |  |  
-| missingAlleles |  |  
-| missingGenotypes |  |  
+| maf | Minor Allele Frequenc | 
+| mgf | Minor Genotype Frequency |  
+| missingAlleles | Number of missing alleles |  
+| missingGenotypes | Number of missing genotype |  
 
 ##### Annotation filters
 
-| Key | Description | Format |
-| --- | ----------- | ------ |
-| gene |  |  |
-| annotationExists |  |  |
-| annot-ct |  |  |
-| annot-xref |  |  |
-| annot-biotype |  |  |
-| polyphen |  |  |
-| sift |  |  |
-| protein_substitution | | |
-| conservation |  |  |
-| alternate_frequency |  |  |
-| reference_frequency |  |  |
+| Key | Description | Format | Example |
+| --- | ----------- | ------ | ------- |
+| gene | List of genes | List of values. Accept negations. |
+| annotationExists |  | `true`/`false` |
+| annot-ct | Consequence type SO term list. |  |  SO:0000045,SO:0000046 |
+| annot-xref | External references |  | |
+| annot-biotype | List of biotypes |  |
+| polyphen | Polyphen, protein substitution score. | `[<|>|<=|>=]{number}` or `[~=|=|]{description}` |  \<=0.9 , =benign |
+| sift | Sift, protein substitution score. | `[<|>|<=|>=]{number}` or `[~=|=|]{description}` | \>0.1 , ~=tolerant |
+| protein_substitution | Protein substitution score | `{protein_score}[<|>|<=|>=]{number}` or `{protein_score}[~=|=|]{description}` | polyphen\>0.1 , sift=tolerant |
+| conservation | Conservation score. Phylop, phastCons or gerp. | `{conservation_score}[<|>|<=|>=]{number}` | phastCons\>0.5 , phylop\<0.1 , gerp\>0.1 |
+| alternate_frequency | Alternate Population Frequency | `{study}:{population}[<|>|<=|>=]{number}` | 1000GENOMES_phase_3:AFR>0.2
+| reference_frequency | Reference Population Frequency | `{study}:{population}[<|>|<=|>=]{number}` | ESP_6500:AA<0.2
+| annot-population-maf | Population minor allele frequency | `{study}:{population}[<|>|<=|>=]{number}` | EXAC:AES>=0.6 |
+| annot-transcription-flags | List of transcript annotation flags |  | CCDS, basic, cds_end_NF, mRNA_end_NF, cds_start_NF, mRNA_start_NF, seleno |
+| annot-gene-trait-id | List of gene trait association ids |  | umls:C0007222 , OMIM:269600 |
+| annot-gene-trait-name | List of gene trait association names |  | Cardiovascular Diseases |
+| annot-protein-keywords | List of protein variant annotation keywords |  |  |
+| annot-drug | List of drug names |  |  |
+| annot-functional-score | Functional score, like cadd | `{functional_score}[<|>|<=|>=]{number}` |  cadd_scaled\>5.2 , cadd_raw\<=0.3 |
+
 
 ### GroupBy and Rank
 

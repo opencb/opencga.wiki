@@ -4,9 +4,35 @@
 
 ##### MongoDB Schema
 
+###### _id key
+The `_id` key must allow [sort results with indexes](https://docs.mongodb.com/manual/tutorial/sort-results-with-indexes/). To do this, the key must be sortable lexicographically. This key is used in both variant and stage collections.
+
+The key is a concatenation of chromosome, position, reference and alternate separated by colon.
+
+`CHR:POS:REF:ALT`
+
+Where:
+
+- CHR starts with " " if it's a single number chromosome, to sort 2 digits chromosomes.
+- POS has a left padding of 10 positions
+- REF and ALT are a SHA1 of the original allele if is bigger than {@link Variant#SV_THRESHOLD}
+
+Example:
+
+| Variant | `_id` |
+|----|---|
+| 22  156  A  T |      `22:.......156:A:T` |
+| 3  56789  CACA  - |  `.3:.....56789:CACA:` |
+| X  68432  -  GCC |   `X:.....68432::GCC`|
+
+__\*__ spaces has been replaced with dots
+
+###### Stage collection
+
+###### Variants collection
 ``` json
 {
-  "_id" : "22_123456_A_T",
+  "_id" : "22:    123456:A:T",
   "chromosome" : "1",
   "start" : 123456,
   "end" : 123456,
@@ -101,6 +127,11 @@
   }
 }
 ```
+
+###### Studies collection
+
+###### Files collection
+
 ### Alignment Storage
 
 ##### MongoDB Schema

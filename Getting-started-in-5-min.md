@@ -24,7 +24,7 @@ The MongoDB database _host_ and _name_ will be read from the ./conf/catalog-conf
 ##### Creating the user and study
 By default OpenCGA is configured as _private_ what means that only admin user can create other users. We can use the same CLI to create a user:
 
-./bin/opencga-admin.sh users create -p -u imedina --user-email im411@cam.ac.uk --user-name Nacho --user-password
+`./bin/opencga-admin.sh users create -p -u imedina --user-email im411@cam.ac.uk --user-name Nacho --user-password`
 
 Again, you do not have to write the password in the command line. Two passwords are requested now, first the admin password to gain privileges (this will be remembered 2 minutes soon), second the user password (users can change this password later)
 

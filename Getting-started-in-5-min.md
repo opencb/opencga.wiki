@@ -11,3 +11,15 @@ You check that all the command lines (CLIs) work fine by executing them with _-h
 
 ### Indexing a VCF file
 
+##### Installing Catalog
+For administering the OpenCGA installation you can use _opencga-admin.sh_ command line. To install catalog database execute from the installation directory:
+
+`./bin/opencga-admin.sh catalog install -p`
+
+The MongoDB database _host_ and _name_ will be read from the ./conf/catalog-configuration.yml file by default.
+
+
+##### Creating the user and study
+
+##### Adding and indexing a VCF file
+

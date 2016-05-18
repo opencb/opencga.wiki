@@ -53,5 +53,5 @@ To index and query data in the server side we can use _opencga-analysis.sh_. You
 
 To query you can execute:
 
-./bin/opencga-analysis.sh variant query --return-study 2 --sid DyEs71yV0uhWkuCTn7Oc --region 1:14558108-`14558112`
+`./bin/opencga-analysis.sh variant query --return-study 2 --sid DyEs71yV0uhWkuCTn7Oc --region 1:14558108-14558112`
 

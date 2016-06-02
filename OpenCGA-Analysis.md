@@ -1,5 +1,4 @@
 
-
 ### Overview
 
 > The **A** of OpenCGA means _Analysis_
@@ -26,4 +25,5 @@ Different kinds of tools:
 #### Create a plugin
 
 ### See also
-[[Tutorial: Creating a new plugin in 10 minutes]]
+ * [[List of available tools]]
+ * [[Tutorial: Creating a new plugin in 10 minutes]]

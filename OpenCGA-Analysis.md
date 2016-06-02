@@ -11,9 +11,18 @@ A tool is an application that can be executed by OpenCGA to perform some operati
 
 Different kinds of tools:
 
-* External tools
+* Generic tools
+
+    A tool that provides an executable file and a manifest file. This is the most common approach, very useful for executing third party applications not related with OpenCGA. Usually this tools can be used by its own, and through OpenCGA just by writing the manifest file.
+
 * Plugins
+
+    ...
+
 * Built-in
+
+    ...
+
 
 #### Execute Tools
 

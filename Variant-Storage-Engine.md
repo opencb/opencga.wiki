@@ -38,4 +38,5 @@ Annotate variants using CellBase annotator. Can use other annotators like VEP.
  * Global stats 
  * Sample stats (pending)
 
-### Query filters
+### Querying variant data
+Once we have loaded variants, it's time to query and get some filtered results. This can be done using the different clients available (Java, Python, JavaScript, R, ...). Read more about the available filters at [[Querying Variant Data]]

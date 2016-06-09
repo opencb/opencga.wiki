@@ -21,7 +21,9 @@ There are some general rules that are applied for every case:
    * Comma `,`  : Which will define an `OR` operation between the separated elements
    * Semicolon `;` : Which will define an `AND` operation between the separated elements
 
-So, the query `chromosome: 2,3` will return all variants in chromosomes 2 and 3, but `chromosome: 2;3` will return an empty result, because there are no variants in chromosomes 2 and 3 at the same time.
+<!-- So, the query `annot-population-maf: 1000G_phase3:CEU<0.01,1000G_phase3:GBR<0.01` will return all variants in chromosomes 2 and 3, but `chromosome: 2;3` will return an empty result, because there are no variants in chromosomes 2 and 3 at the same time.
+-->
+So, the query `chromosome: 2,3` will return all variants with 2 and 3, but `chromosome: 2;3` will return all variants in chromosomes 2 and 3, but `chromosome: 2;3` will return an empty result, because there are no variants in chromosomes 2 and 3 at the same time.
 
 ##### General filters
 This general filters will match with fields from the VCF input files.

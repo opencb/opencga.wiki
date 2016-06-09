@@ -89,6 +89,8 @@ This filters are related with the statistics from a specific study and cohort. K
 | annot-transcription-flags | List of transcript annotation flags |  | CCDS, basic, cds_end_NF, mRNA_end_NF, cds_start_NF, mRNA_start_NF, seleno |
 | annot-gene-trait-id | List of gene trait association ids |  | umls:C0007222 , OMIM:269600 |
 | annot-gene-trait-name | List of gene trait association names |  | Cardiovascular Diseases |
+| annot-hpo | List of HPO terms. |  | HP:0000545 |
+| annot-go | List of GO (Genome Ontology) terms. |  | GO:0002020,GO:0006508 |
 | annot-protein-keywords | List of protein variant annotation keywords |  |  |
 | annot-drug | List of drug names |  |  |
 | annot-functional-score | Functional score, like cadd | `{functional_score}[<|>|<=|>=]{number}` |  cadd_scaled\>5.2 , cadd_raw\<=0.3 |

@@ -15,7 +15,7 @@ Where:
 
 - CHR starts with " " if it's a single number chromosome, to sort 2 digits chromosomes.
 - POS has a left padding of 10 positions
-- REF and ALT are a SHA1 of the original allele if is bigger than {@link Variant#SV_THRESHOLD}
+- REF and ALT are a SHA1 of the original allele if is bigger than Variant#SV_THRESHOLD
 
 Example:
 

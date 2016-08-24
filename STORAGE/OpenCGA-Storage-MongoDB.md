@@ -29,6 +29,35 @@ __\*__ spaces has been replaced with dots
 
 ###### Stage collection
 
+Each document in this collection represents a variant. Depending if the variant have been moved already to the Variants collection, this objects will contain also the compressed variant.
+The variants information is grouped by studies, where the key is the `studyId`. Each file will be stored inside with the `fileId` as key. If may happen that a file, for the same variant, have more than one variant. The duplicated variants are stored as an array of variants.
+
+```json
+{
+  "_id" : "22:    123456:A:T",
+  "end" : 123456,
+  "ref" : "A",
+  "alt" : "T",
+  "3" : {
+    "4" : ["BinData"]
+  }
+}
+```
+Once the file is moved to the Variants collection, the content is removed (set to null) and a new flag "new : false" is added.
+
+```json
+{
+  "_id" : "22:    123456:A:T",
+  "end" : 123456,
+  "ref" : "A",
+  "alt" : "T",
+  "3" : {
+    "4" : null,
+    "new" : false,
+  }
+}
+```
+
 ###### Variants collection
 ``` json
 {

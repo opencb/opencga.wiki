@@ -15,6 +15,7 @@
 **OpenCGA Storage**
 * [[Overview | OpenCGA Storage Overview]]
 * [[Indexing Pipelines]]
+* [[Variant Storage Engine]]
 * [[Querying Variant Data]]
 * [[Events]]
 * [[Command Line | Storage Command Line]]

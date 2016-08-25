@@ -114,7 +114,7 @@ This line of VCF will generate the next additionalAttributes:
 VariantAnnotation = {
   // ... 
   "additionalAttributes" : {
-    "myBed" : {
+    "myVcf" : {
       "attribute" : {
         "FEATURE":"specific",
         "SCORE":"300",
@@ -124,6 +124,30 @@ VariantAnnotation = {
   }
 }
 ```
+
+ - Example with multiple sources: In case of having custom annotations from more than one source, more than one source will appear in the additionalAttributes field:
+``` javascript
+VariantAnnotation = {
+  // ... 
+  "additionalAttributes" : {
+    "myVcf" : {
+      "attribute" : {
+        "FEATURE":"specific",
+        "SCORE":"300",
+        "STRAND":"+"
+      }
+    },
+    "myBed" : {
+      "attribute" : {
+        "name":"Pos1",
+        "score":"353",
+        "strand":"+"
+      }
+    }
+  }
+}
+```
+
 
 ##### 3.2) Using a user defined variant annotator
 :construction: 

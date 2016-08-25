@@ -66,6 +66,7 @@ GFF and BED files describe features within a region, providing a chromosome, sta
  - GFF : From this file format, only the third column, containing the feature is extracted and loaded with the key "feature"
 
 This line of GFF will generate the next additionalAttributes:
+
 `chr22	TeleGene	enhancer	16053659	16063659	500	+	.	touch1`
 
 ``` javascript
@@ -86,7 +87,9 @@ VariantAnnotation = {
  - BED : From the bed format, columns name (4th), score (5th) and strand (6th) will be loaded.
 
 This line of BED will generate the next additionalAttributes:
+
 `chr22	16053659	16063659	Pos1	353	+	127471196	127472363	255,0,0	0	A	A`
+
 ``` javascript
 VariantAnnotation = {
   // ... 
@@ -104,7 +107,9 @@ VariantAnnotation = {
  - VCF : This format is not region based, so each line will modify a single variant. All the INFO column will be loaded as additional attributes.
 
 This line of VCF will generate the next additionalAttributes:
+
 `chr22	16050075	A	G	.	100	PASS	FEATURE=specific;SCORE=300;STRAND=+`
+
 ``` javascript
 VariantAnnotation = {
   // ... 

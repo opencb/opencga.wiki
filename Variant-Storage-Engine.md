@@ -30,7 +30,97 @@ Split into steps:
 Plugin dependent. 
 
 #### 3) Variant Annotation
-Annotate variants using CellBase annotator. Can use other annotators like VEP.
+Annotate variants using CellBase annotator. Can use other annotators like VEP. The model of the variant annotation is defined in the project [Biodata](https://github.com/opencb/biodata), in [variantAnnotation.avdl](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/avro/variantAnnotation.avdl)
+
+##### 3.1) Custom annotation
+The VariantAnnotation model includes a field for adding extra annotation attributes. This field is intended to contain custom annotation provided by the end user.
+
+Additional attributes can be grouped by source. Each source will contain a set of key-value attributes creating this structure:
+
+``` javascript
+VariantAnnotation = {
+  // ... 
+  "additionalAttributes" : {
+    "<source1>" : {
+      "attribute" : {
+        "<key1>":"<value>",
+        "<key2>":"<value>",
+        "<key3>":"<value>"
+      }
+    },
+    "<source2>" : {
+      "attribute" : {
+        "<key1>":"<value>",
+        "<key2>":"<value>",
+        "<key3>":"<value>"
+      }
+    }
+  }
+}
+```
+
+OpenCGA Storage is able to load this custom annotation from 3 different formats: **GFF**, **BED** and **VCF**. When loading the new annotation data, the user has to provide a name for the new custom annotation. Because the structure of these file formats is slightly different, the information loaded won't be the same.
+
+GFF and BED files describe features within a region, providing a chromosome, start and end. All the variants between the start and end will be annotated with the information.
+
+ - GFF : From this file format, only the third column, containing the feature is extracted and loaded with the key "feature"
+
+This line of GFF will generate the next additionalAttributes:
+`chr22	TeleGene	enhancer	16053659	16063659	500	+	.	touch1`
+
+``` javascript
+VariantAnnotation = {
+  // ... 
+  "additionalAttributes" : {
+    "myGff" : {
+      "attribute" : {
+        "feature":"enhancer"
+      }
+    }
+  }
+}
+```
+
+
+
+ - BED : From the bed format, columns name (4th), score (5th) and strand (6th) will be loaded.
+
+This line of BED will generate the next additionalAttributes:
+`chr22	16053659	16063659	Pos1	353	+	127471196	127472363	255,0,0	0	A	A`
+``` javascript
+VariantAnnotation = {
+  // ... 
+  "additionalAttributes" : {
+    "myBed" : {
+      "attribute" : {
+        "name":"Pos1",
+        "score":"353",
+        "strand":"+"
+      }
+    }
+  }
+}
+```
+ - VCF : This format is not region based, so each line will modify a single variant. All the INFO column will be loaded as additional attributes.
+
+This line of VCF will generate the next additionalAttributes:
+`chr22	16050075	A	G	.	100	PASS	FEATURE=specific;SCORE=300;STRAND=+`
+``` javascript
+VariantAnnotation = {
+  // ... 
+  "additionalAttributes" : {
+    "myBed" : {
+      "attribute" : {
+        "FEATURE":"specific",
+        "SCORE":"300",
+        "STRAND":"+"
+      }
+    }
+  }
+}
+```
+
+##### 3.2) Using a user defined variant annotator
 
 
 #### 4) Variant Stats

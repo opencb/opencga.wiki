@@ -25,8 +25,9 @@ You can customize some configuration parameters adding them to the compilation w
 * `OPENCGA.INSTALLATION.DIR` for changing the installation directory.
 * `OPENCGA.CELLBASE.HOST` to specify the cellbase installation.
 * `OPENCGA.CELLBASE.VERSION` to specify the cellbase version.
+* `OPENCGA.STORAGE.ENGINE.DEFAULT` to specify the default storage engine. By default is "mongodb", so we will need to add `--storage-engine hadoop` to each command. Compile with `-DOPENCGA.STORAGE.ENGINE.DEFAULT=hadoop` to avoid that.
 
-To see the rest of the configurable parameters, check the **default-config** profile at the main [pom.xml](https://github.com/opencb/opencga/blob/develop/pom.xml#L531).
+To see the rest of the configurable parameters, check the **default-config** profile at the main [pom.xml](https://github.com/opencb/opencga/blob/develop/pom.xml#L531). 
 
 For example, to change the installation directory, execute:
 ```

@@ -53,6 +53,11 @@ Now your vcf should be indexed and ready to receive queries. You can do so with:
 
     ./opencga-storage.sh fetch-variants -r 20:16050050-16050100 --database opencga_myuser_myproject
 
+
+See the command help for more options:
+
+    ./opencga-storage.sh fetch-variants --help
+
 <!-- 
 We are currently working on what options should be the default ones, in order to allow using the CLI in the most intuitive way.
 -->
@@ -81,4 +86,6 @@ Then you can query normally with:
     ./opencga-storage.sh fetch-variants --database chr22_test_db --limit 10
 
 See the command help for more options:
+
+    ./opencga-storage.sh fetch-variants --help
 

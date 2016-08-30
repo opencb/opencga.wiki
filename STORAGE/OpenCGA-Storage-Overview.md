@@ -57,7 +57,7 @@ In the [[Storage Configuration]] you can find an extended explanation of the fil
 
 
 
-### OpenCGA Storage command line interface
+### Storage Command Line
 
 There is a direct command line to interact with OpenCGA storage.
 This command line is not intended to be used in a full featured installation because is not connected to [[OpenCGA Catalog]].

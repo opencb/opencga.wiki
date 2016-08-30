@@ -70,34 +70,40 @@ For this testing area, we are going to use a sample VCF data from the [Platinum 
 A simple indexation can be done executing the next command:
 
 ```
-./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz --annotate
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz
 ```
 
 Optionally, a list of files can be provided to index. By doing this, the loader will speed up some operations
 
 ```
-./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/* --annotate
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/*
 ```
 
-And we are done! At this point we will be ready to query variants. Here are some interesting commands:
+At this point, the last thing is annotate the variants. Despite this can be done at the same time than indexing variant files, it may be more clear in separated executions:
 
- * Get the first 10 variants
 ```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10 --sort
+./opencga-storage.sh variant annotation --storage-engine hadoop --database tutorial 
 ```
+
+And we are done! At this point we will be ready to query variants. Here are some examples commands:
+
 
  * Count number of variants
 ```
 ./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --count
 ```
 
- * Count variants from gene XXX
+ * Get the first 10 variants from the Chromosome 8
 ```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10
-```
-
-
-```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --region 8 --limit 10 --sort
 ```
 
+ * Count variants in gene BRCA2
+```
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --gene BRCA2 --count
+```
+
+You can find the full list of options at the help:
+```
+./opencga-storage.sh variant query --help
+```

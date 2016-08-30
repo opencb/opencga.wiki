@@ -23,8 +23,8 @@ mvn clean install -DskipTests -Dstorage-hadoop
 You can customize some configuration parameters adding them to the compilation with `-D<param>=<value>`. Some interesting params are:
 
 * `OPENCGA.INSTALLATION.DIR` for changing the installation directory.
-* `OPENCGA.STORAGE.HADOOP.VARIANT.DB.HOSTS` to define the .... :construction: 
-* :construction: 
+* `OPENCGA.CELLBASE.HOST` to specify the cellbase installation.
+* `OPENCGA.CELLBASE.VERSION` to specify the cellbase version.
 
 To see the rest of the configurable parameters, check the **default-config** profile at the main [pom.xml](https://github.com/opencb/opencga/blob/develop/pom.xml#L531).
 
@@ -79,12 +79,16 @@ Optionally, a list of files can be provided to index. By doing this, the loader 
 ./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/*
 ```
 
+### Annotate the variants database.
 At this point, the last thing is annotate the variants. Despite this can be done at the same time than indexing variant files, it may be more clear in separated executions:
 
 ```
 ./opencga-storage.sh variant annotation --storage-engine hadoop --database tutorial 
 ```
 
+This will annotate all the variants without annotation at the database. This will avoid to annotate already annotated variants.
+
+### Querying variants
 And we are done! At this point we will be ready to query variants. Here are some examples commands:
 
 

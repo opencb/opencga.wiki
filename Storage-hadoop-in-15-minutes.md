@@ -67,3 +67,37 @@ You check that all the command lines (CLIs) work fine by executing them with -h 
 
 For this testing area, we are going to use a sample VCF data from the [Platinum genomes](http://www.1000genomes.org/data-portal/data-collection/platinum-pedigree). You can use any other file, but all the examples below use the VCF file [platinum-genomes-vcf-NA12877_S1.genome.vcf.gz](http://swdev.bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz) 
 
+A simple indexation can be done executing the next command:
+
+```
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz --annotate
+```
+
+Optionally, a list of files can be provided to index. By doing this, the loader will speed up some operations
+
+```
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/* --annotate
+```
+
+And we are done! At this point we will be ready to query variants. Here are some interesting commands:
+
+ * Get the first 10 variants
+```
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10 --sort
+```
+
+ * Count number of variants
+```
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --count
+```
+
+ * Count variants from gene XXX
+```
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10
+```
+
+
+```
+./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --limit 10
+```
+

@@ -14,15 +14,16 @@ There are an increasing number of biological formats supported by OpenCGA relate
 
 * Study oriented
 * Cohort definition
+* Variant annotation
 
-[[More information | Variant Storage Engine]]
+More information at [[Variant Storage Engine]]
 
 #### Alignments
 
  * Coverage calculation
  * Alignment stats
 
-[[More information | Alignment Storage Engine]]
+More information at [[Alignment Storage Engine]]
 
 #### Other
 
@@ -56,3 +57,11 @@ In the [[Storage Configuration]] you can find an extended explanation of the fil
 
 
 
+### OpenCGA Storage command line interface
+
+There is a direct command line to interact with OpenCGA storage.
+This command line is not intended to be used in a full featured installation because is not connected to [[OpenCGA Catalog]].
+
+Use only for development or testing purposes. 
+
+See more information at [[Storage Command Line]]

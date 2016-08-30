@@ -36,9 +36,21 @@ cp ./build/* /opt/opencga
 
 Needless to say, the computer where opencga is installed must have access to the Hadoop cluster.
 
-There are two ways to provide the configuration to connect to Hadoop. If the computer has installed the hbase command with the updated client configuration, nothing else is needed. This is the default for local hadoop installations.
-In other case, we need to obtain the configuration files from the cluster hadoop. In this scenario, just copy the configuration files in a folder called `etc` folder in the installation directory.
+In order to interact with Hadoop, we need to provide the configuration files. In OpenCGA There are two ways for doing that, depending on the way of accessing to Hadoop.
 
+##### 1. Hadoop node. Full access.
+This configuration is for [hadoop client nodes](http://bradhedlund.com/2011/09/10/understanding-hadoop-clusters-and-the-network/) (or local installations, or hadoop nodes) where the commands 'hadoop', 'yarn' and 'hbase' are installed, and the client configuration updated. The script `bin/opencga-env.sh` will add the configuration files to the java classpath. Nothing else is needed.
+
+In this scenario, you will be able to execute this commands:
+
+```
+hadoop classpath
+hbase classpath
+```
+
+##### 2. External server. Read only.
+In other case, we need to obtain the configuration files from the cluster hadoop. In this scenario, just copy the configuration files in a folder called `etc` in the installation directory. This folder is automatically added to the classpath.
+With this configuration, you will only be able to execute queries.
 
 
 <!--

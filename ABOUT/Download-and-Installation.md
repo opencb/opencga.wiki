@@ -6,6 +6,7 @@ Stable releases are merged and tagged at **_master_** branch, you are encouraged
 * _biodata_: https://github.com/opencb/biodata (branch 'develop')
 * _datastore_: https://github.com/opencb/datastore (branch 'develop')
 * _cellbase_: https://github.com/opencb/cellbase (branch 'develop')
+* _hpg-bigdata_: https://github.com/opencb/hpg-bigdata (branch 'develop')
 
 ### Cloning
 OpenCGA is an open-source and free project, you can download default **_develop_** branch by executing:

@@ -18,8 +18,9 @@
 * [[Variant Storage Engine]]
 * [[Querying Variant Data]]
 * [[Events]]
-* [[Command Line | Storage Command Line]]
 * [[Tutorials | OpenCGA Storage Tutorials]]
+
+<!-- * [[Command Line | Storage Command Line]] -->
 
 **About**
 * [[Download and Installation]]

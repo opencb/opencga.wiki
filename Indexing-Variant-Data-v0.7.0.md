@@ -67,11 +67,18 @@ A VCF indexation can be done in one or two steps, depending on if you want to de
 
 A simple indexation may be done like the next command. Note that at this level you must manage your own ids. We will use `1` and `2` for instance:
 
-    ./opencga-storage.sh index-variants --studyId 1 --file-id 2 -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz --database chr22_test_db
+    ./opencga-storage.sh index-variants --studyId 1 --study-name default -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz --database chr22_test_db
 
 If your dataset is big and you want to do smaller steps, it is recommended to split the ETL process in two:
 
-    ./bin/opencga-storage.sh index-variants --studyId 1 --file-id 2 -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz --transform 
+    ./opencga-storage.sh index-variants --study-id 1 --study-name default -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz --transform 
 
-    ./bin/opencga-storage.sh index-variants --studyId 1 --file-id 2 -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz.variants.json.gz --database chr22_test_db --load  
+    ./opencga-storage.sh index-variants --study-id 1 --study-name default -i ALL.chr22.phase1.projectConsensus.genotypes.vcf.gz.variants.json.gz --database chr22_test_db --load  
+
+
+Then you can query normally with:
+
+    ./opencga-storage.sh fetch-variants --database chr22_test_db --limit 10
+
+See the command help for more options:
 

@@ -94,7 +94,7 @@ This is main interface to do anything on OpenCGA. If you want to use it, you wil
 
 1. Install [Apache Tomcat](https://tomcat.apache.org/download-80.cgi) and deploy our `opencga.war`. To do this, just copy it from the compilation directory (where you downloaded the OpenCGA repository) into the Tomcat `webapps` directory:
 
-    cp opencga-server/target/opencga.war $(path_to_tomcat)/webapps
+    `cp opencga-server/target/opencga.war $(path_to_tomcat)/webapps`
 
 `path_to_tomcat` is where you downloaded it, or probably `/var/lib/tomcat8` if you installed via apt-get. Then, you should be able to see the swagger page at `http://localhost:8080/opencga/`. See [Using RESTful web services](https://github.com/opencb/opencga/wiki/Using-RESTful-web-services) for a tutorial.
 
@@ -104,6 +104,6 @@ If the installation directory is empty at compilation time, the web services wil
 
 2. Serving the webservices using the admin command line. These webservices will be served with Jetty as follows:
 
-  /opencga-admin.sh server rest --start -p
+   `/opencga-admin.sh server rest --start -p`
 
 Warning: This method is still under development.

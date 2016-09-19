@@ -23,6 +23,7 @@
 * [[Variant Storage Engine]]
   * [[Data Model | Variant Data Model]]
   * [[Variant Normalization]]
+  * [[Variant Annotation and Stats]]
   * [[MongoDB | Storage MongoDB]]
   * [[Apache HBase | Storage HBase]]
   * [[Querying Variant Data]]

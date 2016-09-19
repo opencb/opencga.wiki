@@ -19,7 +19,7 @@
 
 **OpenCGA Storage**
 * [[Overview | OpenCGA Storage Overview]]
-* [[Indexing Pipelines]]
+* [[Index Pipelines]]
 * [[Variant Storage Engine]]
   * [[Variant Data Model | Variant Data Model]]
   * [[Variant Normalization]]

@@ -22,7 +22,7 @@
 * [[Indexing Pipelines]]
 * [[Variant Storage Engine]]
   * [[Data Model | Variant Data Model]]
-  * [[Variant normalization]]
+  * [[Variant Normalization]]
   * [[MongoDB | Storage MongoDB]]
   * [[Apache HBase | Storage HBase]]
   * [[Querying Variant Data]]

@@ -4,7 +4,7 @@
 * [[Data Models]]
 * [[OpenCGA Analysis]]
 * [[OpenCGA Storage Engine]]
-* [[OpenCGA Server]]
+* [[RESTful Web Services and Clients]]
 * [[Variant normalization]]
 
 **OpenCGA Catalog**

@@ -36,7 +36,7 @@
 **About**
 * [[Releases and Roadmap]]
 * [[People and Thanks]]
-* [[Who is using OpenCGA]]
+* [[Who is Using]]
 * [[News]]
 * [[About]]
 

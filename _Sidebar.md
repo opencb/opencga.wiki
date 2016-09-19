@@ -26,7 +26,6 @@
   * [[MongoDB | Storage MongoDB]]
   * [[Apache HBase | Storage HBase]]
   * [[Querying Variant Data]]
-* [[Tutorials | OpenCGA Storage Tutorials]]
 * [[Implementing a new Storage Engine]]
 
 <!-- 

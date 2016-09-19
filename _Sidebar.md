@@ -6,29 +6,35 @@
   * [[Clients]]
 * [[Download and Installation]]
 * [[Tutorials | OpenCGA Tutorials]]
-* [[Variant normalization]]
+* [[Configuration | Configuration]]
 
 <!-- * [[OpenCGA Storage Engine]] -->
 
 
 **OpenCGA Catalog**
 * [[Overview | OpenCGA Catalog]]
-* [[RESTful Web Services]]
-
+* [[Data Models | Catalog Data Models]]
+* [[Authentication | Catalog Authentication]]
 
 
 **OpenCGA Storage**
 * [[Overview | OpenCGA Storage Overview]]
 * [[Indexing Pipelines]]
 * [[Variant Storage Engine]]
-* [[Querying Variant Data]]
-* [[Events]]
+  * [[Data Model | Variant Data Model]]
+  * [[Variant normalization]]
+  * [[MongoDB | Storage MongoDB]]
+  * [[Apache HBase | Storage HBase]]
+  * [[Querying Variant Data]]
 * [[Tutorials | OpenCGA Storage Tutorials]]
+* [[Implementing a new Storage Engine]]
 
-<!-- * [[Command Line | Storage Command Line]] -->
+<!-- 
+* [[Command Line | Storage Command Line]] 
+* [[Events]]
+-->
 
 **About**
-* [[Download and Installation]]
 * [[Releases and Roadmap]]
 * [[People and Thanks]]
 * [[Who is using OpenCGA]]

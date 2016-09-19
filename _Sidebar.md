@@ -4,9 +4,9 @@
 * [[Data Models]]
 * [[RESTful Web Services]]
   * [[Clients]]
+* [[Configuration | Configuration]]
 * [[Download and Installation]]
 * [[Tutorials | OpenCGA Tutorials]]
-* [[Configuration | Configuration]]
 
 <!-- * [[OpenCGA Storage Engine]] -->
 

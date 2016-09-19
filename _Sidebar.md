@@ -2,12 +2,13 @@
 * [[Home]]
 * [[Architecture]]
 * [[Data Models]]
-* [[OpenCGA Storage Engine]]
 * [[RESTful Web Services]]
   * [[Clients]]
+* [[Download and Installation]]
 * [[Tutorials | OpenCGA Tutorials]]
 * [[Variant normalization]]
 
+<!-- * [[OpenCGA Storage Engine]] -->
 
 
 **OpenCGA Catalog**
@@ -36,7 +37,6 @@
 
 <!--
 **Tutorials**
-* [[Download and Installation]]
 * [[Indexing Variant Data]]
 * [[Querying Variant Data]]
 * [[Variant Annotation]]

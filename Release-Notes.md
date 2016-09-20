@@ -1,4 +1,4 @@
-OpenCGA is still under a very active development, we trying to release the first stable release in 2017 Q1, you can find a more detailed information in GitHub Releases at https://github.com/opencb/opencga/releases or in GitHub Issues at https://github.com/opencb/opencga/issues
+OpenCGA is still under a very active development, we are heading to the first stable release in 2017 Q1, you can find more detailed information in GitHub Releases at https://github.com/opencb/opencga/releases.
 
 ### Releases
 

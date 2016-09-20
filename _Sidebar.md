@@ -35,7 +35,7 @@
 -->
 
 **About**
-* [[Releases and Roadmap]]
+* [[Release Notes]]
 * [[People and Thanks]]
 * [[Who is Using]]
 * [[News]]

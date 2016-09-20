@@ -10,6 +10,7 @@ In the next section you will find all the variables together with the **Maven Pr
 
 #### General configuration
 This is general file, you find it at https://github.com/opencb/opencga/blob/develop/opencga-core/src/main/resources/configuration.yml, its configuration is used by different components, the variables are:
+
 **Option 1**
 * rest: these determine the REST server properties
   * port (_OPENCGA.SERVER.REST.PORT_):
@@ -27,6 +28,8 @@ This determine the REST server properties
 * port (_OPENCGA.SERVER.REST.PORT_):
 * defaultLimit:
 
+
+***
 
 #### Catalog configuration
 This file is called _catalog-configuration.yml_, the variables are:

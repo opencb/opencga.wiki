@@ -17,6 +17,7 @@ This is general file, you find it at https://github.com/opencb/opencga/blob/deve
   * defaultLimit:
 
 **Option 2**
+
 Variable | Maven property | Description
 -------- | -------------- | -----------
 **rest**   | - | these determine the REST server properties

@@ -2,7 +2,7 @@ OpenCGA is still under a very active development, we trying to release the first
 
 ### Releases
 
-#### 1.0.0-rc1 (v0.8.0)
+#### 1.0.0-rc1 (_v0.8.0_)
 This release constitutes the first release candidate (RC1). This is the biggest release ever with more than **1,400 commits**, special mention to [**j-coll**](https://github.com/j-coll) and [**pfurio**](https://github.com/pfurio) for their contribution in Catalog, Storage and Server components.
 
 ###### General
@@ -12,8 +12,12 @@ This release constitutes the first release candidate (RC1). This is the biggest 
 * New catalog configuration file using YAML
 
 ###### Storage
-
+* Many performance improvements and fixes in MongoBD storage engine, the most notable include a new load strategy to improve file merging scalability
+* New storage engine based on **Apache HBase**, this is completely functional but is tagged as _beta_ until more tests are done.
+* New custom variant annotation implemented
+ 
 ###### Server
+* An experimental gRPC server implemented
 
 ***
 

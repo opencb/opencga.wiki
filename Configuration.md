@@ -15,6 +15,11 @@ This is general file, you find it at https://github.com/opencb/opencga/blob/deve
   * defaultLimit:
 
 
+Variable | Maven property | Description
+-------- | -------------- | -----------
+**rest**   | - | these determine the REST server properties
+**rest > port** | _OPENCGA.SERVER.REST.PORT_ | set the REST server port 
+
 #### Catalog configuration
 This file is called _catalog-configuration.yml_, the variables are:
 

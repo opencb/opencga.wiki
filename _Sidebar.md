@@ -36,8 +36,8 @@
 
 **About**
 * [[Release Notes]]
-* [[People and Thanks]]
 * [[Who is Using]]
+* [[People and Thanks]]
 * [[News]]
 * [[About]]
 

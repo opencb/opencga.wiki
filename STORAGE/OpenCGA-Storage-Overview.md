@@ -2,9 +2,12 @@
 
 <!-- During the last years, the amount of data available on ... -->
 
-OpenCGA Storage is the submodule in charge of ingest and provide a query language over biological **_BigData_**. This **storage-engine** handles the most common file formats for NGS. 
+OpenCGA Storage is the component in charge of ingest and provide a query language over biological **_BigData_**. The use cases of this component is provide a source of data for analysis like [....] or visualization in compatible viewers like [GenomeMaps](http://www.genomemaps.org). This **storage-engine** handles the most common file formats for NGS.
 
+
+<!--
 The aim of this module is provide a query engine that will be the source of data for the analysis.
+-->
 
 ### Bioformats
 There are an increasing number of biological formats supported by OpenCGA related with the most common steps on a common NGS pipeline. Within this formats, we focus on Genomic Variants due to the complexity and analysis capabilities.
@@ -30,7 +33,10 @@ More information at [[Alignment Storage Engine]]
 * Sequence (fastA)
 * Feature formats (GFF, BED, BigWIG...)
 
+#### GA4GH - Global Alliance 4 Genome Health 
 
+Despite the internal implementation is not using directly the GA4GH models (given that the models are still uneatable and some mandatory features for OpenCGA are missing), OpenCGA-Storage is compatible with GA4GH implementing the APIs and being able to produce or consume the ga4gh models.
+ 
 ### Multiple Storage Engine Implementations
 
 Based on a common definition of the Storage Engines, depending on the requirements and the resources of the study, there are multiple implementations using different technologies. This document specifies the core functionality that all the implementations must share. Technical details or customization parameters are explained in the plugin specific section.

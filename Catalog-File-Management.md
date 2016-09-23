@@ -1,16 +1,15 @@
 ### Overview
 
-Dealing with a massive amount of files is not an easy task. Accessing the local file system might be slow sometimes, and can become a bottleneck when there is a vast quantity of files and their sizes start to grow as well. For these reasons and many others, Catalog keeps track of the file structure and registers the folders and files in their database. Some of the advantages of doing so are the following:
+Dealing with a massive amount of files is not an easy task. Accessing the local file system might be slow sometimes, and can become a bottleneck when working with big data. For these reasons and many others, Catalog keeps track of the file structure and registers the folders and files in their database. Some of the advantages of doing so are the following:
 
 * Faster access to files.
 * Users might add additional information, that is, adding custom annotations over the files.
 * Catalog creates a different virtual file structure that does not have to be the same as in the file system. In fact, Catalog allows to group files or folders that can be placed in different paths within the file system into the same directory within the virtual Catalog file structure. This can be really convenient as explained in [Link and unlink](https://github.com/opencb/opencga/wiki/Catalog-File-Management#link-and-unlink) section.
-* It makes easier managing which users will be authorised to see some of the files.
-
+* Easier management of authorised users.
 
 #### File status
 
-Like explained before, Catalog will contain a file entry for each tracked file and folder from the study. Every file entry has a field "status" which represents the status of the entry. Valid status of a file entry are the following:
+Like it was mentioned before, Catalog will contain a file entry for each tracked file and folder from the study. Every file entry has a field "status" which represents the status of the entry. Valid status of a file entry are the following:
 
 * **STAGE**: File entry has been created in Catalog, but the file is still not attached. This status only occurs when a user is uploading a file and should not last long.
 * **READY**: General status of a file entry. Mean that everything is correct.
@@ -21,7 +20,7 @@ Like explained before, Catalog will contain a file entry for each tracked file a
 * **DELETED**: This status is set when the file has been completely removed from disk.
 * **REMOVED**: This status is only valid for external files. If the user wants to get rid of a linked file or diretory, he will have to run the unlink operation and this status will be set.
 
-A basic life cycle diagram can be found below:
+A basic life cycle diagram can be seen in the figure below:
 
 <a href="https://www.lucidchart.com/publicSegments/view/23f6b924-ecfb-4c41-9505-e9b56189813a/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/23f6b924-ecfb-4c41-9505-e9b56189813a/image.png" width="50%">

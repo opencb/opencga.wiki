@@ -37,7 +37,7 @@ A basic life cycle diagram can be found below:
 Deleting a file is one of the most critical operations in Catalog. For this reason, we have implemented the deletion into two different steps. By default, the delete operation will send the files to the rubbish bin. It will be possible to recover these files from the rubbish bin in the next release. However, this action do not touch the physical files in disk (if only, they are renamed to avoid possible collisions) so the files are still present in the system. A figure with the basic actions and status can be seen below, where we have the two different scenarios represented (the database and the file system).
 
 <a href="https://www.lucidchart.com/publicSegments/view/25777aef-66b7-4796-ac0a-e5dc560605b9/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/25777aef-66b7-4796-ac0a-e5dc560605b9/image.png" width="75%">
+<img src="https://www.lucidchart.com/publicSegments/view/25777aef-66b7-4796-ac0a-e5dc560605b9/image.png" width="90%">
 
 A file can be deleted just by using the delete action. This action will send the file to the rubbish bin and set the status in Catalog to TRASHED. In the next release, the file daemon will completely delete the files from disk and set the status to DELETE 30 days after the files were sent to the bin. In any case, this will be the default behaviour and the admin will be able to modify the number of days or even disable this action. On the other hand, the user is able to force the deletion by adding the argument _skipTrash_.
 
@@ -46,7 +46,7 @@ Another daemon that is still pending to implement will be checking for the files
 Catalog also allows other files coming from more critical places to be available. These are the external files ([explained in the next section](https://github.com/opencb/opencga/wiki/Catalog-File-Management#link-and-unlink)). In this case, the deletion of files is even more critical and, normally, users would not expect their files to be deleted from the filesystem. For this reason, we don't allow deleting files that are not located within the Catalog boundaries unless the user is extremely sure of what he is doing adding an extra parameter as seen in the figure below.
 
 <a href="https://www.lucidchart.com/publicSegments/view/fbcf984a-967b-4d98-b006-2d57bc910ba4/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/fbcf984a-967b-4d98-b006-2d57bc910ba4/image.png" width="75%">
+<img src="https://www.lucidchart.com/publicSegments/view/fbcf984a-967b-4d98-b006-2d57bc910ba4/image.png" width="90%">
 
 In this case, users will be able to unlink a file or folder, which will be as if no file would have been linked (although we will still be keeping the file entry in the database) and the file/folder will still remain in their place. :warning: Only if the user is completely sure of what he is doing, he will be able to physically delete the file using the delete action with the extra parameter _deleteExternal_. If this parameter is not present and the user accidentally performed the delete operation, Catalog will just call the unlink method.
 

@@ -22,7 +22,7 @@ Each user has defined one single physical location where all the files and folde
 Let's imagine that the admin decided that all the files for the user _user1_ are going to be stored by default in /opt/opencga/user1. The _user1_ in the example has one project called _project_ and one study called _study_. 
 Therefore, all the files that will be associated to that study of the user will be stored in /opt/opencga/user1/project/study by default.
 
-However, that user has some vcf files in a concrete place of the cluster that he/she would like to use but don't want to move them. This action has been called **link**. By doing this, the user will be able to _link_ the external folder or files anywhere into the Catalog virtual environment. After that, every time the user will query those files, Catalog will say that they are in the path /vcfs/*. Nevertheless, they are located somewhere else.
+However, that user has some vcf files in a concrete place of the cluster that he/she would like to use but don't want to move them. This action has been called **link**. By doing this, the user will be able to _link_ the external folder or files anywhere into the Catalog virtual environment. After that, every time the user will query those files, it will be as if they were in the path /vcfs/*. 
 
 An example of this schema can be seen in the figure below.
 

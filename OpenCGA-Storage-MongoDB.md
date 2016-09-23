@@ -4,5 +4,5 @@
 
 ### Implementations
 
- * [[MongoDB Variant Storage]]
- * [[MongoDB Alignment Storage]]
+ * [Variant Storage](MongoDB Variant Storage)
+ * [Alignment Storage](MongoDB Alignment Storage)

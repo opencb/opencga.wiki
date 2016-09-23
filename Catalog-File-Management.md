@@ -31,6 +31,17 @@ A basic life cycle diagram can be seen in the figure below:
 
 ###### Create
 
+There are different ways of creating a file entry in Catalog:
+
+* Upload file
+
+Uploading files is supported by Catalog, so a user can upload a local file to the server where OpenCGA is installed. The user will be able to choose the path where he want it to be placed. Every directory path will have associated a URI pointing to the physical location where the file will be located in the file system as explained in the [link and unlink](https://github.com/opencb/opencga/wiki/Catalog-File-Management#link-and-unlink) section.
+
+* [Link a file](https://github.com/opencb/opencga/wiki/Catalog-File-Management#link-and-unlink)
+* Create folder
+
+The user is allowed to create as many directories as needed.
+
 ###### Delete and restore
 
 Deleting a file is one of the most critical operations in Catalog. For this reason, we have implemented the deletion into two different steps. By default, the delete operation will send the files to the rubbish bin. It will be possible to recover these files from the rubbish bin in the next release. However, this action do not touch the physical files in disk (if only, they are renamed to avoid possible collisions) so the files are still present in the system. A figure with the basic actions and status can be seen below, where we have the two different scenarios represented (the database and the file system).
@@ -68,3 +79,7 @@ An example of this schema can be seen in the figure below.
 Obviously, the user will be able to undo this action using the **unlink** action. This action will just remove the references to the files stored in Catalog so the /vcfs/ path could be used with something else but **it will not touch nor affect the physical files in any way**.
 
 #### Share 
+
+Other important feature in Catalog is the ability to block or give access to concrete files to other registered users as well as giving or removing permissions to perform some actions with it. The complete list of file permissions can be seen [here](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/FileAclEntry.java#L16).
+
+:construction: Include a link to the section of the wiki where the authorization will be explained.

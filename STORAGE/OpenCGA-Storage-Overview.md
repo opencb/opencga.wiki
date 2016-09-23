@@ -33,7 +33,7 @@ More information at [[Alignment Storage Engine]]
 * Sequence (fastA)
 * Feature formats (GFF, BED, BigWIG...)
 
-#### GA4GH - Global Alliance 4 Genome Health 
+### GA4GH - Global Alliance 4 Genome Health 
 
 Despite the internal implementation is not using directly the GA4GH models (given that the models are still uneatable and some mandatory features for OpenCGA are missing), OpenCGA-Storage is compatible with GA4GH implementing the APIs and being able to produce or consume the ga4gh models.
  

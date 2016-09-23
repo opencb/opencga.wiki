@@ -15,7 +15,7 @@
 * [[Overview | OpenCGA Catalog]]
 * [[Data Models | Catalog Data Models]]
 * [[Authentication | Catalog Authentication]]
-
+* [[File Management | Catalog File Management]]
 
 **OpenCGA Storage**
 * [[Overview | OpenCGA Storage Overview]]

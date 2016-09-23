@@ -11,6 +11,12 @@ Dealing with a massive amount of files is not an easy task. Accessing the local 
 #### File status
 Diagram
 
+<a href="https://www.lucidchart.com/publicSegments/view/25777aef-66b7-4796-ac0a-e5dc560605b9/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/25777aef-66b7-4796-ac0a-e5dc560605b9/image.png">
+
+<a href="https://www.lucidchart.com/publicSegments/view/fbcf984a-967b-4d98-b006-2d57bc910ba4/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/fbcf984a-967b-4d98-b006-2d57bc910ba4/image.png">
+
 ### Operations
 
 #### Create, delete and restore

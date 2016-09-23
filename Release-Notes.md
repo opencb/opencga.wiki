@@ -2,7 +2,7 @@ OpenCGA is still under a very active development, we are heading to the first st
 
 ### Releases
 
-#### 1.0.0-rc1 (_v0.8.0_)
+#### 1.0.0-rc1 (_September 2016_)
 This release constitutes the first release candidate (RC1). This is the biggest release ever with more than **1,400 commits**, special mention to [**j-coll**](https://github.com/j-coll) and [**pfurio**](https://github.com/pfurio) for their contribution in Catalog, Storage and Server components.
 
 ###### General

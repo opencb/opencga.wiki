@@ -1,8 +1,8 @@
 ### Catalog Data Models Definition
 
-In this section will be explained all the data models used in Catalog. 
+In this section all the Catalog data models will be explained.  
 
-For more detailed information about the Java data models you can browse the **source code** at [**Java beans**](https://github.com/opencb/opencga/tree/feature/catalog/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models) or take a look at the [**JSON Schemas**](#json-schemas).
+For more detailed information about the Java data models you can browse the **source code** at [**Java beans**](https://github.com/opencb/opencga/tree/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models).
 
 * [**User**](#user-and-project)
   * Project
@@ -22,9 +22,8 @@ For more detailed information about the Java data models you can browse the **so
   * [**Tool**](#tool)
     * Manifest
 
-
-<a href="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/554c9ff4-dc18-416b-9eb5-62f10a0049ca/image.png" width="70%">
+<a href="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png" width="70%">
 </a>
 
 <!--(
@@ -47,24 +46,10 @@ For more detailed information about the Java data models you can browse the **so
     * [Manifest](#user-and-project)
 )-->
 
-<!--(Plano
-* **[User](#user-and-project)**
-  * [Tool](#user-and-project)
-* **[Study](#study)**
-  * [VariableSet](#study)
-  * [Experiment](#study)
-  * [Dataset](#study)
-  * [Cohort](#study)
-* **[File](#file)**
-* **[Job](#job)**
-* **[Sample](#sample)**
-  * [Annotations](#sample)
-  * [Individual](#sample)
-)-->
-
 ##### Common fields
-Fields that are common between data models are:
+Fields that are common between the data models are:
 * _id_: a numeric positive identifier which is unique in the whole Catalog. This _id_ can be used in the API and REST web services.
+* _status_: Java bean object containing the actual status of the entity (user, project, study...). By default, the accepted ones are READY, TRASHED and DELETED, although some entities extend this java bean and defines more.
 * _attributes_: this field can be used by different applications using OpenCGA to store custom information, any well-formed JSON object is accepted.
 * _lastActivity_: this field reports when was the last time the data was updated, this is useful when updating a web client interface. 
 []: # (For a _lastActivity_ known value, if the value matches with the stored, it is not necessary to)  
@@ -73,8 +58,10 @@ Fields that are common between data models are:
 ### Session
 Register every login and logout made by the user. The sessionId is valid only while the field `logout` is empty.
 
+:construction: The session array will be taken care of by a low latency daemon that will be running in the background in the future.
+
 ### User and Project 
-This is the root level of the hierarchy. It represents any people registered in the system.
+This is the root level of the hierarchy. It represents any person registered in the system together with their projects.
 
 <!--(Add Regex?
 `^[_A-Za-z0-9-\\+]+$`
@@ -82,52 +69,66 @@ This is the root level of the hierarchy. It represents any people registered in 
 
 Most relevant fields are:
 * _id_: Alphanumerical string identifier. This is the only non-numerical Id. 
-* _status_: Accepted account status:
-  * `ACTIVE`: 
+* _status_: Additional status besides the default ones:
   * `BANNED`: 
-  * `DELETED`: 
-  * `ACTIVATION_PENDING`: 
-* _role_: Accepted role values:
-  * `ADMIN`:
-  * `USER`:
-  * `ANONYMOUS`:
-* _tools_:
+* _account_: Accepted account types:
+  * `GUEST`: This account type is for guests only, so they will not be able to create their own projects or studies.
+  * `FULL`: This account type is for the most general use that gives complete access to openCGA allowing to define new projects and studies.
+* _configs_: :construction: In the config map, the user will be able to store their own queries and recover them giving them a name.
 
 Example:
 ```json
 {
-  "id": "jcoll",
-  "name": "jacobo",
-  "email": "em@do.co",
-  "password": "dWArAxd6QlNqzL9qGchg",
+  "id": "jsmith",
+  "name": "John Smith",
+  "email": "jsmith@do.co",
+  "password": "a04f2825f2227f70e41d58b16c890661a803b453",
   "organization": "ACME",
-  "role": "USER",
-  "status": "ACTIVE",
-  "sessions": [
+  "account" : {
+    "type" : "full",
+    "creationDate" : "20160920090458",
+    "expirationDate" : "20170920090458",
+    "authOrigin" : "internal"
+  },
+  "status" : {
+    "name" : "READY",
+    "date" : "20160920090458",
+    "message" : ""
+  },
+  "lastModified" : "20160920090752582",
+  "diskUsage" : -1,
+  "diskQuota" : 200000,
+  "projects" : [
     {
-      "id" : "Sq6JKQ5Uv8MOwK5jmgyd",
-      "ip" : "10.0.0.14",
-      "login" : "20141215162449",
-      "logout" : "20141215165837"
+      "id" : 1,
+      "name" : "Default",
+      "alias" : "default",
+      "creationDate" : "20160920090458",
+      "description" : "This is my project description.",
+      "organization" : "ACME",
+      "status" : {
+        "name" : "READY",
+        "date" : "20160920090458",
+        "message" : ""
+      },
+      "lastModified" : null,
+      "diskUsage" : 0,
+      "studies" : [ ],
+      "dataStores" : { },
+      "attributes" : { }
     }
   ],
-  "lastActivity": "20141215182938676",
-  "tools": [],
-  "configs": {},
-  "attributes": {},
-  "projects": [
+  "tools" : [ ],
+  "sessions" : [
     {
-      "id": 14,
-      "name": "Project1",
-      "alias": "proj1",
-      "creationDate": "20141215182727",
-      "description": "Test project",
-      "organization": "ACME",
-      "status": "",
-      "studies": [  ],
-      "attributes": {}
+      "id" : "oQRQcpBRmkCi1rhMJlGi",
+      "ip" : "localhost",
+      "login" : "20160920090458",
+      "logout" : "20160920090458"
     }
-  ]
+  ],
+  "configs" : { },
+  "attributes" : { }
 }
 ```
 > \* _In this example the array of studies and tools have been omitted. Will be explained below_

@@ -10,7 +10,7 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
 
 ![Indexation pipeline](https://www.lucidchart.com/publicSegments/view/5e79580e-18fd-43ca-825e-d962ec79cf66/image.png)
 
- - Transform
+ - **Transform**
   
   <!-- Raw input, convert into biodata models -->
   The first and one of the most important steps is the transformation. At this point, the pipeline ensures that the input file is valid and can be loaded into the database. The input file is read and converted into the OpenCB models, defined in Biodata. See [[Data Models]] for more info.
@@ -24,7 +24,7 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   <!-- Independent transform -->
   This step is shared between all the storage engine implementations of the same bioformat, so the result should be valid for any implementation.
   
- - Load
+ - **Load**
   <!-- Fast load -->  
   This step is intended to be as fast as possible, to avoid unnecessary downtimes in the database due to the work load. Because of this, all the convert and validate operations are made in the previous step.
 
@@ -34,7 +34,7 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   <!-- Two steps load -->
   In some scenarios the load step may be done in two steps, loading first into an intermediate system a batch of files, and then, move all of them to the real storage system. This could improve the loading speed by consuming more storage resources.
   
- - Enrichment
+ - **Enrichment**
   <!-- Not available data in input files -->
   Despite input file formats contains a lot of interesting information, some of them is not directly available, and has to be calculated or fetched from external services.
 
@@ -44,7 +44,7 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   <!-- Annotation -->
   Some other information can not be inferred from the input data, and has to be feched from external annotation services like [Cellbase](https://github.com/opencb/cellbase/wiki).
 
-#### Query / Export
+<!-- #### Query / Export -->
 
 ### Variant index pipeline
 

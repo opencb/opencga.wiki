@@ -4,6 +4,7 @@ Index pipeline is the process of ingesting data into an OpenCGA-Storage backend.
 
 This concept is represented in Catalog to help the tracking of this status in different files.
 
+![Indexation pipeline](https://www.lucidchart.com/publicSegments/view/5e79580e-18fd-43ca-825e-d962ec79cf66/image.png)
 
 ##### Index
 

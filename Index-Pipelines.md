@@ -35,8 +35,14 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   In some scenarios the load step may be done in two steps, loading first into an intermediate system a batch of files, and then, move all of them to the real storage system. This could improve the loading speed by consuming more storage resources.
   
  - Enrichment
-  
-  The   
+  <!-- Not available data in input files -->
+  Despite input file formats contains a lot of interesting information, some of them is not directly available, and has to be calculated or fetched from external services.
+
+  <!-- stats -->
+  Most of the storage engines provides mechanisms to calculate some statistics (either per record or aggregated) and store them back in the database to help the filtering process. By doing this, we can speed up some queries against pre-calculated statistics.
+
+  <!-- Annotation -->
+  Some other information can not be inferred from the input data, and has to be feched from external annotation services like [Cellbase](https://github.com/opencb/cellbase/wiki).
 
 #### Query / Export
 

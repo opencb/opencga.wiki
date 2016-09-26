@@ -1,6 +1,6 @@
 ### Overview
 
-Dealing with a massive amount of files is not an easy task. Accessing the local file system might be slow sometimes, and can become a bottleneck when working with big data. For these reasons and many others, Catalog keeps track of the file structure and registers the folders and files in their database. Some of the advantages of doing so are the following:
+Dealing with a massive amount of files is not an easy task. Accessing the local file system might be sometimes slow, and can become a bottleneck when working with big data. For these reasons and many others, Catalog keeps track of the file structure and registers the folders and files in their database. Some of the advantages of doing so are the following:
 
 * Faster access to files.
 * Users might add additional information, that is, adding custom annotations over the files.

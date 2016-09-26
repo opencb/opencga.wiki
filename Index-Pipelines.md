@@ -13,10 +13,10 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
  - **Transform**
   
   <!-- Raw input, convert into biodata models -->
-  The first and one of the most important steps is the transformation. At this point, the pipeline ensures that the input file is valid and can be loaded into the database. The input file is read and converted into the OpenCB models, defined in Biodata. See [[Data Models]] for more info.
+  The first and one of the most important steps is the transformation. At this point, the pipeline ensures that the input file is valid and can be loaded into the database. The input file is read and converted into the OpenCB models, defined in Biodata. One single input file may generate more than one file, separating the data from the metadata. See [[Data Models]] for more info.
 
   <!-- Disk serialization in avro or proto -->
-  Depending on the input data the process will be more or less complex, and, at the end, the file will be serialized into disk using some serialization schema like [Avro](http://avro.apache.org/) or [Protobuf](https://developers.google.com/protocol-buffers/).
+  Depending on the input data the process will be more or less complex, and, at the end, the file will be serialized into disk using some serialization schema like [Avro](http://avro.apache.org/), [Protobuf](https://developers.google.com/protocol-buffers/) or Json in some cases.
   
   <!-- Checkpoint step -->
   Next steps can not start after the transformation is completely finished, so we ensure avoid loading non valid data. Only if the file is correctly transformed, we ensure that the data is able to be loaded, so the next steps can take place.
@@ -48,15 +48,20 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
 
 ### Variant index pipeline
 
-#### Index
- - Transform
-   - [[Variant Normalization]]
-   - Validation
- - Load
+<!-- BCF not accepted -->
+Indexing variants does not apply any modification to this generic pipeline. The input file format is [VCF](https://samtools.github.io/hts-specs/VCFv4.3.pdf), accepting different variations like gVCF or aggregated VCFs.
 
-#### Enrichment
- - Stats calculation
- - Annotation
+#### Index
+ - **Transform**
+  
+  Files are converted Biodata models. The metadata and the data are serialized into two separated files. The metadata is stored into a file called *\<inputFileName\>.file.json.gz* serializing in json a single instance of the biodata model [VariantSource](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/VariantSource.java), which mainly contains the header and some general stats. Along with this file, the real variants data is stored in a file called *\<inputFileName\>.variants.avro.gz* with a set of variant records described as the biodata model [Variant](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/Variant.java).
+   - Validation
+   - [[Variant Normalization]]
+ - **Load**
+   - [[Variant Merging]]
+ - **Enrichment**
+   - [Annotation](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-annotation)
+   - [Stats calculation](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-statistics)
 
 #### Query
 

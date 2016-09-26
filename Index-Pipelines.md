@@ -1,6 +1,6 @@
 
 ### Overview
-Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended by the multiple format supported. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered to be visualized, or used as analysis input data.
+Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended for the supported bioformats like variants and alignments.. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered to be visualized, or used as analysis input data.
 
 This concept is represented in Catalog to help the tracking of this status in different files.
 
@@ -19,7 +19,9 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   Depending on the input data the process will be more or less complex, and, at the end, the file will be serialized into disk using some serialization schema like [Avro](http://avro.apache.org/), [Protobuf](https://developers.google.com/protocol-buffers/) or Json in some cases.
   
   <!-- Checkpoint step -->
-  Next steps can not start after the transformation is completely finished, so we ensure avoid loading non valid data. Only if the file is correctly transformed, we ensure that the data is able to be loaded, so the next steps can take place.
+  As the transformation stage grants that the data is valid and can be loaded, the load stage can not start until the transformation has finished.
+<!--  Next steps can not start until the transformation is completely finished, so we ensure avoid loading non valid data. It is granted that any file which is correctly transformed can be loaded. -->
+<!-- Only if the file is correctly transformed, we ensure that the data is able to be loaded, so the next steps can take place. -->
 
   <!-- Independent transform -->
   This step is shared between all the storage engine implementations of the same bioformat, so the result should be valid for any implementation.

@@ -25,17 +25,18 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
   This step is shared between all the storage engine implementations of the same bioformat, so the result should be valid for any implementation.
   
  - Load
-  
+  <!-- Fast load -->  
   This step is intended to be as fast as possible, to avoid unnecessary downtimes in the database due to the work load. Because of this, all the convert and validate operations are made in the previous step.
 
-  Most of the storage engines are not going to load directly the opencb models, and some more engine dependent transformations are still expected. 
+  <!-- Some dependent transformations -->  
+  Most of the storage engines are not going to load directly the opencb models, and some more engine dependent transformations are still expected. The storage engines grant that any valid instance of the input data model can be transformed and loaded.
 
-  **Two steps load**
+  <!-- Two steps load -->
+  In some scenarios the load step may be done in two steps, loading first into an intermediate system a batch of files, and then, move all of them to the real storage system. This could improve the loading speed by consuming more storage resources.
   
  - Enrichment
   
-  The asdf
-  
+  The   
 
 #### Query / Export
 

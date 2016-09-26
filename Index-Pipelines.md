@@ -56,9 +56,14 @@ Indexing variants does not apply any modification to this generic pipeline. The 
 #### Index
  - **Transform**
   
-  Files are converted Biodata models. The metadata and the data are serialized into two separated files. The metadata is stored into a file called *\<inputFileName\>.file.json.gz* serializing in json a single instance of the biodata model [VariantSource](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/VariantSource.java), which mainly contains the header and some general stats. Along with this file, the real variants data is stored in a file called *\<inputFileName\>.variants.avro.gz* with a set of variant records described as the biodata model [Variant](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/Variant.java).
-   - Validation
-   - [[Variant Normalization]]
+  Files are converted Biodata models. The metadata and the data are serialized into two separated files. The metadata is stored into a file named *\<inputFileName\>.file.json.gz* serializing in json a single instance of the biodata model [VariantSource](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/VariantSource.java), which mainly contains the header and some general stats. Along with this file, the real variants data is stored in a file named *\<inputFileName\>.variants.avro.gz* with a set of variant records described as the biodata model [Variant](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/Variant.java).
+  
+  VCF files are read using the library [HTSJDK](https://github.com/samtools/htsjdk), which provides a syntactic validation of the data. Further actions on the validation will be taken, like duplicate or overlapping variants detection.
+
+  By default, malformed variants will be skipped and written into a third optional file named *\<inputFileName\>.malformed.txt* . If the transform step generates this file, a curation process should be taken to repair the file. Otherwise, the variants would be skipped.
+
+  All the variants in the transform step will be normalized as defined here: [[Variant Normalization]]. This will help to unify the variants representation, since the VCF specification allows multiple ways of referring to a variant and some ambiguities.
+
  - **Load**
    - [[Variant Merging]]
  - **Enrichment**

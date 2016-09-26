@@ -1,36 +1,58 @@
 
 ### Overview
-Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended by the multiple format supported. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered .. [ ... ] 
+Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended by the multiple format supported. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered to be visualized, or used as analysis input data.
 
 This concept is represented in Catalog to help the tracking of this status in different files.
 
+#### Index
+
+Indexing data pipeline consists in three steps, transforming the input raw data into an intermediate format, loading it into the selected database, depending on the implementation, and adding more information to the loaded data by calculating statistics or adding extra information like annotation.
+
 ![Indexation pipeline](https://www.lucidchart.com/publicSegments/view/5e79580e-18fd-43ca-825e-d962ec79cf66/image.png)
 
-##### Index
-
-Indexing data 
-
  - Transform
+  
+  <!-- Raw input, convert into biodata models -->
+  The first and one of the most important steps is the transformation. At this point, the pipeline ensures that the input file is valid and can be loaded into the database. The input file is read and converted into the OpenCB models, defined in Biodata. See [[Data Models]] for more info.
+
+  <!-- Disk serialization in avro or proto -->
+  Depending on the input data the process will be more or less complex, and, at the end, the file will be serialized into disk using some serialization schema like [Avro](http://avro.apache.org/) or [Protobuf](https://developers.google.com/protocol-buffers/).
+  
+  <!-- Checkpoint step -->
+  Next steps can not start after the transformation is completely finished, so we ensure avoid loading non valid data. Only if the file is correctly transformed, we ensure that the data is able to be loaded, so the next steps can take place.
+
+  <!-- Independent transform -->
+  This step is shared between all the storage engine implementations of the same bioformat, so the result should be valid for any implementation.
+  
  - Load
+  
+  This step is intended to be as fast as possible, to avoid unnecessary downtimes in the database due to the work load. Because of this, all the convert and validate operations are made in the previous step.
 
-##### Enrichment
+  Most of the storage engines are not going to load directly the opencb models, and some more engine dependent transformations are still expected. 
 
-##### Query / Export
+  **Two steps load**
+  
+ - Enrichment
+  
+  The asdf
+  
+
+#### Query / Export
 
 ### Variant index pipeline
 
-##### Index
+#### Index
  - Transform
    - [[Variant Normalization]]
    - Validation
  - Load
 
-##### Enrichment
+#### Enrichment
  - Stats calculation
  - Annotation
 
-##### Query
+#### Query
 
-##### Metadata
+#### Metadata
 
 ### Alignment index pipeline

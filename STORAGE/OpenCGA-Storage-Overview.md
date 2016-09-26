@@ -4,7 +4,7 @@
 
 OpenCGA Storage is the component in charge of ingest and provide a query language over biological **_BigData_**. The use cases of this component is provide a source of data for analysis like [....] or visualization in compatible viewers like [GenomeMaps](http://www.genomemaps.org). This **storage-engine** handles the most common file formats for NGS.
 
-<!-- What is an storage engine?" -->
+<!-- What is an storage engine? -->
 
 <!--
 The aim of this module is provide a query engine that will be the source of data for the analysis.
@@ -52,7 +52,7 @@ Index pipeline is the process of ingesting data into an OpenCGA-Storage backend.
 
 [![Indexation pipeline](https://www.lucidchart.com/publicSegments/view/5e79580e-18fd-43ca-825e-d962ec79cf66/image.png)](https://www.lucidchart.com/publicSegments/view/5e79580e-18fd-43ca-825e-d962ec79cf66/image.png)
 
-Read more information about index pipelines at [[Index-Pipelines]].
+Read more information about index pipelines at [[Index Pipelines]].
 
 
 ### Configuration file

@@ -1,6 +1,6 @@
 
 ### Overview
-Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended for the supported bioformats like variants and alignments.. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered to be visualized, or used as analysis input data.
+Index pipeline is the process of ingesting data into an OpenCGA-Storage backend. We define a general pipeline that is used and extended for the supported bioformats like variants and alignments. This pipeline can be extended by additional steps of enrichment, which will be highly dependent on the file format. At the end, the data may be filtered to be visualized, or used as analysis input data.
 
 This concept is represented in Catalog to help the tracking of this status in different files.
 
@@ -54,7 +54,8 @@ Indexing data pipeline consists in three steps, transforming the input raw data 
 Indexing variants does not apply any modification to this generic pipeline. The input file format is [VCF](https://samtools.github.io/hts-specs/VCFv4.3.pdf), accepting different variations like gVCF or aggregated VCFs.
 
 #### Index
- - **Transform**
+
+  - **Transform**
   
   Files are converted Biodata models. The metadata and the data are serialized into two separated files. The metadata is stored into a file named *\<inputFileName\>.file.json.gz* serializing in json a single instance of the biodata model [VariantSource](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/VariantSource.java), which mainly contains the header and some general stats. Along with this file, the real variants data is stored in a file named *\<inputFileName\>.variants.avro.gz* with a set of variant records described as the biodata model [Variant](https://github.com/opencb/biodata/blob/develop/biodata-models/src/main/java/org/opencb/biodata/models/variant/Variant.java).
   
@@ -64,13 +65,23 @@ Indexing variants does not apply any modification to this generic pipeline. The 
 
   All the variants in the transform step will be normalized as defined here: [[Variant Normalization]]. This will help to unify the variants representation, since the VCF specification allows multiple ways of referring to a variant and some ambiguities.
 
- - **Load**
-   - [[Variant Merging]]
- - **Enrichment**
-   - [Annotation](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-annotation)
-   - [Stats calculation](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-statistics)
+  - **Load**
+   
+   Loading variants from multiple files into a single database will effectively merge them. In most of the scenarios, with a good normalization, merging variants is strait forward. But in some other scenarios, with multiple alternates or overlapping variants, the merge requires more logic. More information at [[Variant Merging]].
 
-#### Query
+  Details about load are dependent on the implementation.
+
+  - **Annotation**
+
+  As part of the enrichment step, some extra information can be added to the variants database as Annotations. This VariantAnnotation can be fetch from [Cellbase](https://github.com/opencb/cellbase/wiki) or read from local file provided by the user.
+
+  More information at [Variant Annotation and Stats](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-annotation).
+
+  - **Stats calculation**
+
+  Pre-calculated stats are useful for filtering variants.
+
+  More information at [Variant Annotation and Stats](https://github.com/opencb/opencga/wiki/Variant-Annotation-and-Stats#variant-statistics).
 
 #### Metadata
 

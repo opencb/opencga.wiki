@@ -6,7 +6,7 @@ From the moment OpenCGA is installed the first time, the admin will need to defi
 
 ### User creation
 
-As for Release Candidate 1, the admin has two different ways of defining the account type of a user (FULL or GUEST). Basically, a user with a full member account will be able to define its own projects and studies, whereas a user with a guest member account will not. However, it is worth to mention that although users with guest accounts will not be able to define new projects, they will still be able to create new files, samples... if he/she has the proper creation permissions in other else's user study. *This is explained in detail HERE :exclamation: ADD LINK! .
+As for Release Candidate 1, the admin has two different ways of defining the account type of a user (FULL or GUEST). Basically, a user with a full member account will be able to define its own projects and studies, whereas a user with a guest member account will not. However, it is worth to mention that although users with guest accounts will not be able to define new projects, they will still be able to create new files, samples... if he/she has the proper creation permissions in other else's user study. The permissions are explained in [[Sharing and Permissions page | Catalog Sharing]].
 
 There exists basically two different ways of defining new user accounts depending on the authentication system the user will be authenticated against.
 
@@ -34,6 +34,6 @@ When the authentication is successful, a random 20-character token or session id
 
 In order to make sharing things with other users easier, groups are also taken into account. Each group will contain a list of users belonging to that group and are defined at study level (see [here](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/Study.java#L44)). This means, that different studies could have defined the same group name but some users might belong to that group in one study and not in the other.
 
-At first, only the study owner is allowed to create groups and add users to them. However, the owner, might also choose some users to be able to do this actions as well. :exclamation: LINK TO AUTHORISATION !!
+At first, only the study owner is allowed to create groups and add users to them. However, the owner, might also choose some users to be able to do this actions as well ([[authorisation page| Catalog Sharing]]).
 
 :warning: As for RC1, a user can only belong to zero or one group maximum per study. This limitation will be removed in RC2 and users will be allowed to belong to as many groups as the owner or persons in charge decide.

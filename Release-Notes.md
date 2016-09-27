@@ -14,6 +14,7 @@ This release constitutes the first release candidate (RC1). This is the biggest 
 * New smart id resolver. Numerical ids are no longer mandatory and ids are now resolved internally given the alias.
 * New and improved java and python command lines.
 * New javascript, java and R client implementations.
+* Support for annotations in cohorts.
 
 ###### Storage
 * Many performance improvements and fixes in MongoBD storage engine, the most notable include a new load strategy to improve file merging scalability

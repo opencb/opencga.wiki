@@ -29,19 +29,33 @@ The order in which the permissions are checked is really important to determine 
 <!-- Follow this link to remove the image https://www.draw.io/imgur?delete=ZutZmVJkP9scCPT -->
 <a href="http://i.imgur.com/KFZaw2k.png"><img src="http://i.imgur.com/KFZaw2k.png" width="80%">
 
+In order to give permissions to a user at any entry level, first, that user must have permissions at the study level. 
 
+###### Templates
 
-If some user has the _VIEW_FILES_ permission set at study level, it will mean that the user will have read-only access to all* the files that are associated with that study.
+We have created two sets of predefined permissions to give permissions to users in a study. This way, if the owner of a study wants to give all the permissions to a member, it will have to add the parameter _templateId_ with the value _admin_. However, if the owner wants to give all the permissions except for the deletes and shares, it will have to put the value _analyst_.
 
-
-
-In https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/StudyAclEntry.java 
-
-Be aware of the different name of the permissions depending on whether they are stored at the study level or at the file level in this case. If we add the permission _VIEW_FILE_HEADERS_ at the study level for one user, we will be giving access to that user to see the header of all the files stored in the study. However, the owner could decide that that user will not have access to see the header of any file except for one. In that case, _VIEW_FILE_HEADERS_ should not be set for the study but for that concrete file. The name of the permission will not be _VIEW_FILE_HEADERS_ but _VIEW_HEADER_ as it is already related to one file. This is more explained with detailed examples below.
-
-
+This could be understood as if they were roles, but they are no more than a kind of _shortcut_ to give users permissions. An _analyst_ will be then able to create, view and update anything, but never to delete and share anything with any user.
 
 #### Use cases:
 
-###### Giving access to any user
+###### Give public access to non-existing users
+
+Catalog has one special user for this purpose called _anonymous_. Anytime a user tries to fetch anything and no session id is provided, Catalog will treat that user as _anonymous_. By default, only authorised users will have access to the data. However, in order to make the data available to anyone without the need to log in, the study owner will have to add an ACL for the user _anonymous_ setting any permission he/she might want the community to have.
+
+###### Give access just to one specific sample
+
+The actions to do this will be as follows:
+
+1. The owner adds an ACL at study level for the user leaving empty the array of permissions.
+2. The owner adds an ACL for that specific sample and user setting the permission the owner wants the user to have.
+
+This way, the user will not have permissions to see anything in Catalog, just that specific sample.
+
+###### Grant access to all the samples except for one
+
+The actions to do this will be as follows:
+
+1. The owner adds an ACL at study level for the user with all the permissions the owner wants for the samples.
+2. The owner adds an ACL for that specific sample and user leaving empty the array of permissions.
 

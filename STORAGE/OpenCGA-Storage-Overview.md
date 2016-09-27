@@ -10,13 +10,21 @@ OpenCGA Storage is the component in charge of ingest and provide a query languag
 The aim of this module is provide a query engine that will be the source of data for the analysis.
 -->
 
-### Bioformats
-There are an increasing number of biological formats supported by OpenCGA related with the most common steps on a common NGS pipeline. Within this formats, we focus on Genomic Variants due to the complexity and analysis capabilities.
+There are an increasing number of biological formats supported by OpenCGA related with a common NGS pipeline. 
+Within this formats, we focus on Genomic Variants due to the complexity and analysis capabilities. 
 
+<!--
+Every type of data has its peculiarities, and most of the features are strictly related with the data type. 
+-->
 
 #### Variants
 
-* Study oriented
+Handling genomic variants is a main goal for OpenCGA due to its importance in NGS analysis. Allowing a fast reading and filtering for variants will speed up analysis, with fastest and more accurate results. The variants storage in OpenCGA has this properties:
+
+* Study or Dataset oriented
+  
+  Where you can have multiple sets of data for the same species not necessarily related with each other in the same database. The data is maintained in the same storage, but not merged. 
+<!-- This allows independent analysis, but also multi-study queries. -->
 * Cohort definition
 * Variant annotation
 

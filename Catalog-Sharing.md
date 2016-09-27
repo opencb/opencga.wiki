@@ -31,6 +31,8 @@ The order in which the permissions are checked is really important to determine 
 <!-- Follow this link to remove the image https://www.draw.io/imgur?delete=ZutZmVJkP9scCPT -->
 <a href="http://i.imgur.com/KFZaw2k.png"><img src="http://i.imgur.com/KFZaw2k.png" width="80%">
 
+This process is used to check any permission except if it is a study permission directly (_VIEW_STUDY_, _UPDATE_STUDY_...). In those cases, only the second and last part of the diagram will be applied checking if the user or the group where the user might belong to have that permission.
+
 ###### Templates
 
 We have created two sets of predefined permissions to give permissions to users in a study. This way, if the owner of a study wants to give all the permissions to a member, it will have to add the parameter _templateId_ with the value _admin_. However, if the owner wants to give all the permissions except for the deletes and shares, it will have to put the value _analyst_.

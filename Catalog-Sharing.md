@@ -8,7 +8,7 @@ Each member, either a user or a group, can have associated a list of predefined 
 
 Permissions can be associated to almost any entry level except for user or project. Entries that can have permissions associated are studies ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/StudyAclEntry.java)), files ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/FileAclEntry.java)), samples ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/SampleAclEntry.java)), jobs ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/JobAclEntry.java)), individuals ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/IndividualAclEntry.java)), cohorts ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/CohortAclEntry.java)), datasets ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/DatasetAclEntry.java)) and disease panels ([java bean](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/DiseasePanelAclEntry.java)).
 
-The whole list of permissions that might be set at the study entry point can be found [here](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/StudyAclEntry.java). A list of the basic permissions and their explanations can be found in the list below:
+A list of the basic permissions and their explanations can be found in the list below:
 
 * **VIEW_***: Give permission to access in read-only mode to the entry (study, file, sample...).
 * **UPDATE_***: Give permission to modify the parameters of that entry. This do not include permissions to modify variables, variable sets, annotation and/or annotation sets. Those actions will need additional permissions.
@@ -22,7 +22,16 @@ Files deserve a special treatment as they not only exist in the database, but al
 * **VIEW_FILE_CONTENTS** or **VIEW_CONTENT**: Give permission to retrieve the contents of a file.
 * **DOWNLOAD_FILES** or **DOWNLOAD**: Give permission to download the whole file.
 
-The permission names might change depending the entry they are related to. If some user has the _VIEW_FILES_ permission set at study level, it will mean that the user will have read-only access to all* the files that are associated with that study.
+The permission names might differ depending the entry they are related to. For instance, if we would like one user to have read-only permissions to all the files, samples, cohorts... the permissions _VIEW_FILES_, _VIEW_SAMPLES_, _VIEW_COHORTS_, etc should be set for the user. However, if we only want that user to have permission in just one file, sample or cohort, only the _VIEW_ permission to that concrete file, sample or cohort.
+
+The order in which the permissions are checked is really important to determine the behaviour of the authorisation process. The process to verify if a user has a concrete permission in an entry different from study can be followed with the diagram below:
+
+<!-- Follow this link to remove the image https://www.draw.io/imgur?delete=ZutZmVJkP9scCPT -->
+<a href="http://i.imgur.com/KFZaw2k.png"><img src="http://i.imgur.com/KFZaw2k.png" width="80%">
+
+
+
+If some user has the _VIEW_FILES_ permission set at study level, it will mean that the user will have read-only access to all* the files that are associated with that study.
 
 
 

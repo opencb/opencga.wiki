@@ -24,12 +24,12 @@ Files deserve a special treatment as they not only exist in the database, but al
 
 The permission names might differ depending the entry they are related to. For instance, if we would like one user to have read-only permissions to all the files, samples, cohorts... the permissions _VIEW_FILES_, _VIEW_SAMPLES_, _VIEW_COHORTS_, etc should be set for the user. However, if we only want that user to have permission in just one file, sample or cohort, only the _VIEW_ permission to that concrete file, sample or cohort.
 
+In order to give permissions to a user at any entry level, first, that user must have permissions at the study level. 
+
 The order in which the permissions are checked is really important to determine the behaviour of the authorisation process. The process to verify if a user has a concrete permission in an entry different from study can be followed with the diagram below:
 
 <!-- Follow this link to remove the image https://www.draw.io/imgur?delete=ZutZmVJkP9scCPT -->
 <a href="http://i.imgur.com/KFZaw2k.png"><img src="http://i.imgur.com/KFZaw2k.png" width="80%">
-
-In order to give permissions to a user at any entry level, first, that user must have permissions at the study level. 
 
 ###### Templates
 

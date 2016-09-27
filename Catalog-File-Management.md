@@ -82,4 +82,4 @@ Obviously, the user will be able to undo this action using the **unlink** action
 
 Other important feature in Catalog is the ability to block or give access to concrete files to other registered users as well as giving or removing permissions to perform some actions with it. The complete list of file permissions can be seen [here](https://github.com/opencb/opencga/blob/develop/opencga-catalog/src/main/java/org/opencb/opencga/catalog/models/acls/permissions/FileAclEntry.java#L16).
 
-:construction: Include a link to the section of the wiki where the authorization will be explained.
+The mechanism to share and add new permissions is explained in the [[Sharing and Permissions page | Catalog Sharing]].

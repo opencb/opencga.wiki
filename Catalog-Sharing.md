@@ -28,9 +28,9 @@ In order to give permissions to a user at any entry level, first, that user must
 
 ACLs are hierarchically read in order to determine the permission from a user over some data. Each entry of the ACL specify the actions that a set of users can perform with an specific resource. This set of users can either refer to a single user, a group or others.
 
-* <userName> will define the ACL for a single user.
-* @<groupName> will define the ACL for a group of users.
-* * will define the default ACL for the rest of users for which no ACL was defined.
+* `<userName>` will define the ACL for a single user.
+* `@<groupName>` will define the ACL for a group of users.
+* `*` will define the default ACL for the rest of users for which no ACL was defined.
 
 A basic diagram to decide whether a user has granted access to data or not can be seen below:
 

@@ -1,8 +1,8 @@
 ### Overview
 
-One of the most important features in Catalog is the ability to decide which users will have access to the data. This can be easily achieved thanks to the new Access Control List (ACLs) that have been defined. 
+One of the most important features in Catalog is the ability to decide which users will have access to the data. This can be easily achieved thanks to the new Access Control List (ACLs) that have been defined, providing a fully customizable authorization mechanism.
 
-Each member, either a user or a group, can have associated a list of predefined permissions. Permissions must be set in order to have granted access to the data (except for the study owner that will always have access no matter what). 
+Each member, either a user or a group, can have associated a list of predefined permissions. Permissions are needed in order to have granted access to the data (except for the study owner that will always have access no matter what). 
 
 ### How it works
 
@@ -26,7 +26,13 @@ The permission names might differ depending the entry they are related to. For i
 
 In order to give permissions to a user at any entry level, first, that user must have permissions at the study level. 
 
-The order in which the permissions are checked is really important to determine the behaviour of the authorisation process. The process to verify if a user has a concrete permission in an entry different from study can be followed with the diagram below:
+ACLs are hierarchically read in order to determine the permission from a user over some data. Each entry of the ACL specify the actions that a set of users can perform with an specific resource. This set of users can either refer to a single user, a group or others.
+
+* <userName> will define the ACL for a single user.
+* @<groupName> will define the ACL for a group of users.
+* * will define the default ACL for the rest of users for which no ACL was defined.
+
+A basic diagram to decide whether a user has granted access to data or not can be seen below:
 
 <!-- Follow this link to remove the image https://www.draw.io/imgur?delete=ZutZmVJkP9scCPT -->
 <a href="http://i.imgur.com/KFZaw2k.png"><img src="http://i.imgur.com/KFZaw2k.png" width="80%">

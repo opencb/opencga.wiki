@@ -30,7 +30,7 @@ ACLs are hierarchically read in order to determine the permission from a user ov
 
 * `<userName>` will define the ACL for a single user.
 * `@<groupName>` will define the ACL for a group of users.
-* `*` will define the default ACL for the rest of users for which no ACL was defined.
+* `*` will define the default ACL for the rest of **registered** users for which no ACL was defined.
 
 A basic diagram to decide whether a user has granted access to data or not can be seen below:
 

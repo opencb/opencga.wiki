@@ -1,12 +1,12 @@
 ### Overview
-A genomic data analysis platform need to keep track of different resources such as metadata of files, sample annotations or jobs. **OpenCGA Catalog** aims to collect and integrate all the information needed for executing genomic analysis. This information is organized in five main entities: _users_, _studies_, _file_, _jobs_ and _samples_.
+A genomic data analysis platform need to keep track of different resources such as metadata of files, sample annotations or jobs. **OpenCGA Catalog** aims to collect and integrate all the information needed for executing genomic analysis. This information is organized in nine main entities: _users_, _studies_, _files_, _samples_, _datasets_, _cohorts_, _individuals_, _disease panels_ and _jobs_.
 
-The main tasks of the Catalog are to provide:
-* Authentication and authorization to resources such as files or samples.
+The main tasks of Catalog are to provide:
+* Authentication and authorization to the different resources.
 * A collaborative environment.
 * File audit to keep track of files and metadata.
 * Analysis and Jobs.
-* Sample annotation.
+* Sample, individual and cohort annotation.
 * Security.
 
 All this information can be stored and retrieved using our Java and RESTful web services API.
@@ -22,22 +22,26 @@ This section describes the most relevant entities. For more detailed information
 <a href="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png">
 <img src="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png" width="50%">
 
-
 The most relevant entities in OpenCGA Catalog are:
 * User: Contains the data related to the user account.
 * Project: Contains information of a project, covering as many related studies as necessary.
 * Study: Main space set environment. Contain files, samples, individuals, jobs...
 * File: Information regarding a submitted or generated file.
 * Sample: Information regarding the sample. Closely related to file entity.
-* Individual: Contains the information regarding the individual from whom the sample has been taken.
+* Individual: Contain the information regarding the individual from whom the sample has been taken.
+* Cohort: Group sets of samples with some common feature(s).
+* :construction: Dataset: Group sets of files.
+* Disease panel: Define a disease panel containing the variants, genes and/or regions of interest.
 * Job: Job analysis launched using any of the files or samples.
 
+<!--
 ### Authentication
 Catalog uses a pluggable mechanism for authentication. Depending on the requirements of the project and the configuration of the organization, the different pluggins available are:
 
  * Catalog's own database
  * :construction: _LDAP_ :construction:
  * :construction: _Kerberos_ :construction:
+-->
 
 ### [[Authorization]]
 Catalog defines a set of groups of users for each Study and Access Control Lists (ACL) in different resources, providing a fully customizable authorization mechanism.

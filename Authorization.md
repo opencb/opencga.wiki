@@ -1,3 +1,6 @@
+# :warning: OUTDATED DOCUMENTATION :warning: 
+
+
 ### Overview
 Catalog defines a set of groups of users for each Study and Access Control Lists (ACL) in different resources, providing a full customizable authorization mechanism.
 The resources that can define an ACL are File and Sample. These ACLs are hierarchically redden in order to determine the permission from a user over some data. 

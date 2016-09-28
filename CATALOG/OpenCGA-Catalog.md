@@ -43,16 +43,11 @@ Catalog uses a pluggable mechanism for authentication. Depending on the requirem
  * :construction: _Kerberos_ :construction:
 -->
 
-### [[Authorization]]
-Catalog defines a set of groups of users for each Study and Access Control Lists (ACL) in different resources, providing a fully customizable authorization mechanism.
+### Authentication and Authorization
 
-The resources that can define an ACL are File, Sample and Project. These ACLs are hierarchically read in order to determine the permission from a user over some data. 
+Catalog provides an authenticated environment. More details about the authentication system can be seen [[here | Catalog Authentication]].
 
-Each entry of the ACL specify the actions that a set of users can perform with an specific resource. This set of users can either refer to a single user, a group or others.
-
-- `<userName>` will define the ACL for a single user.
-- `@<groupName>` will define the ACL for a group of users.
-- `*` will define the default ACL for the rest of users for which no ACL was defined.
+Catalog can be also a collaborative environment. This allows users share their own data with other users giving them permissions to create, read, modify, share and/or delete. This behaviour is explained in detail [[here | Catalog Sharing]].
 
 ### File management
 

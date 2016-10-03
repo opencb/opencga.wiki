@@ -45,17 +45,19 @@ Catalog uses a pluggable mechanism for authentication. Depending on the requirem
 
 ### Authentication and Authorization
 
-Catalog provides an authenticated environment. More details about the authentication system can be seen [[here | Catalog Authentication]].
+Catalog provides an authenticated environment. More details about the authentication system can be found [[here | Catalog Authentication]].
 
 Catalog can be also a collaborative environment. This allows users share their own data with other users giving them permissions to create, read, modify, share and/or delete. This behaviour is explained in detail [[here | Catalog Sharing]].
 
 ### File management
 
-To preserve the consistency of the metadata over the set of files related to a project or a study, Catalog must have access to the files. This tracking could be done in several ways:
+To preserve the consistency of the metadata over the set of files related to a project or a study, Catalog must have access to the files. Files are completely managed by Catalog. An extensive description of the Catalog file management can be found [[here | Catalog File Management]].
+
+
+
+This tracking could be done in several ways:
 
  * Copy or move the data into the "Catalog main directory" using the OpenCGA Catalog command line. From that moment, the data will be fully managed by Catalog, e.g., move, renaming, ...
-
-<!-- TODO: Seguir editando x aqui -->
 
  * Synchronizing a study directory. When creating a Study, a study location URI can be defined. At the creation process, Catalog scans the folder and records the information to start tracking files. Any modification of this directory (and subdirectories) without notify Catalog will create an inconsistent state of the metadata.
 

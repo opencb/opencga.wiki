@@ -45,7 +45,7 @@ mkdir /opt/opencga
 cp ./build/* /opt/opencga
 ``` 
 
-**See [[Download and Installation]] for more information.**
+ * See [[Download and Installation]] for more information.
 
 Needless to say, the computer where opencga is installed must have access to the Hadoop cluster.
 
@@ -99,7 +99,7 @@ mkdir p ../logs/
                  --password <<< $CATALOG_ADMIN_PASSWORD
 ```
 
-**See [[Getting started in 5 min]] for more info.**
+* See [[Getting started in 5 min]] for more info.
 
 ### Indexing a VCF file
 

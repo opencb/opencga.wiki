@@ -3,15 +3,19 @@ This tutorial is just for testing purposes. The Hadoop Storage Engine is not pro
 
 ### Preparation
 #### Preparing Hadoop
+OpenCGA uses dependencies from Hortonworks HDP-2.5.0 internally. It has not been tested with other flavours of Hadoop.
+
 If you already have a working installation of hadoop, skip this step.
 
 You can use one of the many available hadoop sandboxes provided by [Hortonworks](http://hortonworks.com/downloads/) or [Cloudera](http://www.cloudera.com/downloads/quickstart_vms/5-8.html) or downloading and installing manually the required Hadoop components: [Hadoop](http://hadoop.apache.org/), [Spark](http://spark.apache.org/), [HBase](http://hbase.apache.org/), [Phoenix](http://phoenix.apache.org/)
+
+
 
 #### Preparing OpenCGA
 Download or pull the version you want to try.
 
 ```
-git clone https://github.com/opencb/opencga.git --branch feature-storage-hadoop
+git clone https://github.com/opencb/opencga.git
 ```
 
 You can build the application from sources executing:
@@ -67,6 +71,28 @@ You check that all the command lines (CLIs) work fine by executing them with -h 
 ### Indexing a VCF file
 
 For this testing area, we are going to use a sample VCF data from the [Platinum genomes](http://www.1000genomes.org/data-portal/data-collection/platinum-pedigree). You can use any other file, but all the examples below use the VCF file [platinum-genomes-vcf-NA12877_S1.genome.vcf.gz](http://swdev.bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz) 
+
+```bash
+mkdir platinum_genomes
+cd platinum_genomes
+mkdir 10_input
+wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/gz/' vcf
+mkdir 20_transformed
+wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/proto/' proto
+mkdir 40_annotation
+wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/annotation/' 
+
+```
+
+
+
+
+
+
+
+
+
+
 
 A simple indexation can be done executing the next command:
 

@@ -68,21 +68,57 @@ With this configuration, you will only be able to execute queries.
 You check that all the command lines (CLIs) work fine by executing them with -h parameter, this should print the help. The CLIs are in the bin folder: opencga-admin.sh, opencga-analysis.sh and opencga.sh
 -->
 
+### Start OpenCGA
+
+To simplify the installation, we are going to use the embedded server for the REST API.
+
+```bash
+
+# Set up opencga
+## Install OpenCGA
+./opencga-admin.sh catalog install -p <<< $CATALOG_ADMIN_PASSWORD
+
+## Start servers
+mkdir p ../logs/
+./opencga-admin.sh server rest --start -p <<< $CATALOG_ADMIN_PASSWORD 2>> ../logs/daemon.err >> ../logs/daemon.out &
+./opencga-admin.sh catalog daemon --start -p <<< $CATALOG_ADMIN_PASSWORD 2>> ../logs/server.err >> ../logs/server.out &
+
+## Create our first user
+./opencga-admin.sh users create -u platinum --user-email platinum@illumina.com \
+                 --user-name Platinum \
+                 --user-organization Illumina \
+                 --user-password $USER_PASSWORD \
+                 --project-alias platinum \
+                 --project-name Platinum \
+                 --password <<< $CATALOG_ADMIN_PASSWORD
+```
+
 ### Indexing a VCF file
 
 For this testing area, we are going to use a sample VCF data from the [Platinum genomes](http://www.1000genomes.org/data-portal/data-collection/platinum-pedigree). You can use any other file, but all the examples below use the VCF file [platinum-genomes-vcf-NA12877_S1.genome.vcf.gz](http://swdev.bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz) 
 
-```bash
-mkdir platinum_genomes
-cd platinum_genomes
-mkdir 10_input
-wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/gz/' vcf
-mkdir 20_transformed
-wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/proto/' proto
-mkdir 40_annotation
-wget 'http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/annotation/' 
+You can find all the required files for this tutorial in this links:
 
-```
+Original VCF files -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/gz/
+Transformed proto files -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/proto/
+Cellbase annotation -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/annotation/
+
+
+
+# Create study and folder structure
+./opencga.sh users login -u platinum -p <<< PlatinumP@ss
+./opencga.sh studies create --project-id platinum --alias platinum --name Platinum
+./opencga.sh files create-folder -s platinum --folder 10_input
+./opencga.sh files create-folder -s platinum --folder 20_transformed
+./opencga.sh files create-folder -s platinum --folder 30_load
+./opencga.sh files create-folder -s platinum --folder 40_annotation
+
+# Link files
+./opencga.sh files link -s platinum -i /mnt/data/downloads/datasets/vcf/platinum_genomes/platinum-genomes-vcf-NA128* --path 10_input
+./opencga.sh files link -s platinum -i /mnt/data/downloads/datasets/vcf/platinum_genomes/avro/platinum-genomes-vcf-NA128* --path 20_transformed
+
+# Index via Daemon
+./opencga.sh files index --id 10_input --outdir 30_load --load
 
 
 

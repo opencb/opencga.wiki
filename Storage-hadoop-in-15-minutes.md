@@ -103,8 +103,9 @@ Original VCF files -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platin
 Transformed proto files -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/proto/
 Cellbase annotation -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/platinum_genomes/annotation/
 
+Once OpenCGA is installed and running, we need to create a new study in catalog and load the proto files:
 
-
+````bash
 # Create study and folder structure
 ./opencga.sh users login -u platinum -p <<< PlatinumP@ss
 ./opencga.sh studies create --project-id platinum --alias platinum --name Platinum
@@ -114,39 +115,49 @@ Cellbase annotation -> http://bioinfo.hpc.cam.ac.uk/downloads/datasets/vcf/plati
 ./opencga.sh files create-folder -s platinum --folder 40_annotation
 
 # Link files
-./opencga.sh files link -s platinum -i /mnt/data/downloads/datasets/vcf/platinum_genomes/platinum-genomes-vcf-NA128* --path 10_input
-./opencga.sh files link -s platinum -i /mnt/data/downloads/datasets/vcf/platinum_genomes/avro/platinum-genomes-vcf-NA128* --path 20_transformed
+./opencga.sh files link -s platinum -i /path/to/platinum/vcfs/* --path 10_input
+./opencga.sh files link -s platinum -i /path/to/platinum/proto/* --path 20_transformed
+./opencga.sh files link -s platinum -i /path/to/platinum/annotation/* --path 40_annotation
+````
 
-# Index via Daemon
+Once everything is set up, just need to load the files. This command line will create an internal job that will be executed by the catalog daemon.
+
+````bash
+# Index asynchronously via Daemon
 ./opencga.sh files index --id 10_input --outdir 30_load --load
+````
 
+**Optionally**, we can use the opencga-analysis.sh command line for a synchronous execution:
 
+````bash
+# Index synchronously
+mkdir /tmp/opencga_job
+rm -rf /tmp/opencga_job/*
+./opencga-analysis.sh variants index --file-id 10_input --outdir /tmp/opencga_job --load --path 30_load
+````
 
-
-
-
-
-
-
-
-
+#### Without Catalog
+For testing porpouses, it may be interesting to have an standalone installation of OpenCGA-Storage.
 A simple indexation can be done executing the next command:
 
 ```
-./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/platinum-genomes-vcf-NA12877_S1.genome.vcf.gz
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database opencga_platinum_platinum -i /path/to/platinum/proto/*
 ```
 
+<!--
 Optionally, a list of files can be provided to index. By doing this, the loader will speed up some operations
 
 ```
-./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database tutorial -i platinum/*
+./opencga-storage.sh variant index --storage-engine hadoop --study-id 1 --study-name platinum --gvcf --database opencga_platinum_platinum -i platinum/*
 ```
+
+-->
 
 ### Annotate the variants database.
 At this point, the last thing is annotate the variants. Despite this can be done at the same time than indexing variant files, it may be more clear in separated executions:
 
 ```
-./opencga-storage.sh variant annotation --storage-engine hadoop --database tutorial 
+./opencga-storage.sh variant annotation --storage-engine hadoop --database opencga_platinum_platinum 
 ```
 
 This will annotate all the variants without annotation at the database. This will avoid to annotate already annotated variants.
@@ -157,17 +168,17 @@ And we are done! At this point we will be ready to query variants. Here are some
 
  * Count number of variants
 ```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --count
+./opencga-storage.sh variant query --storage-engine hadoop --database opencga_platinum_platinum --count
 ```
 
  * Get the first 10 variants from the Chromosome 8
 ```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --region 8 --limit 10 --sort
+./opencga-storage.sh variant query --storage-engine hadoop --database opencga_platinum_platinum --region 8 --limit 10 --sort
 ```
 
  * Count variants in gene BRCA2
 ```
-./opencga-storage.sh variant query --storage-engine hadoop --database tutorial --gene BRCA2 --count
+./opencga-storage.sh variant query --storage-engine hadoop --database opencga_platinum_platinum --gene BRCA2 --count
 ```
 
 You can find the full list of options at the help:

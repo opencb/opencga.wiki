@@ -45,6 +45,8 @@ mkdir /opt/opencga
 cp ./build/* /opt/opencga
 ``` 
 
+**See [[Download and Installation]] for more information.**
+
 Needless to say, the computer where opencga is installed must have access to the Hadoop cluster.
 
 In order to interact with Hadoop, we need to provide the configuration files. In OpenCGA There are two ways for doing that, depending on the way of accessing to Hadoop.
@@ -80,8 +82,12 @@ To simplify the installation, we are going to use the embedded server for the RE
 
 ## Start servers
 mkdir p ../logs/
-./opencga-admin.sh server rest --start -p <<< $CATALOG_ADMIN_PASSWORD 2>> ../logs/daemon.err >> ../logs/daemon.out &
-./opencga-admin.sh catalog daemon --start -p <<< $CATALOG_ADMIN_PASSWORD 2>> ../logs/server.err >> ../logs/server.out &
+./opencga-admin.sh server rest --start -p <<< $CATALOG_ADMIN_PASSWORD \
+                 2>> ../logs/daemon.err \
+                 >> ../logs/daemon.out &
+./opencga-admin.sh catalog daemon --start -p <<< $CATALOG_ADMIN_PASSWORD \
+                 2>> ../logs/server.err \
+                 >> ../logs/server.out &
 
 ## Create our first user
 ./opencga-admin.sh users create -u platinum --user-email platinum@illumina.com \
@@ -92,6 +98,8 @@ mkdir p ../logs/
                  --project-name Platinum \
                  --password <<< $CATALOG_ADMIN_PASSWORD
 ```
+
+**See [[Getting started in 5 min]] for more info.**
 
 ### Indexing a VCF file
 
@@ -154,13 +162,22 @@ Optionally, a list of files can be provided to index. By doing this, the loader 
 -->
 
 ### Annotate the variants database.
-At this point, the last thing is annotate the variants. Despite this can be done at the same time than indexing variant files, it may be more clear in separated executions:
+At this point, the last but not least, is annotate the variants. Despite this can be done at the same time than indexing variant files, it may be more clear in separated executions:
 
 ```
 ./opencga-storage.sh variant annotation --storage-engine hadoop --database opencga_platinum_platinum 
 ```
 
 This will annotate all the variants without annotation at the database. This will avoid to annotate already annotated variants.
+
+If we have already downloaded the annotations, we can load them executing:
+```bash
+for file in /path/to/platinum/annotations/*
+do
+    ./opencga-storage.sh variant annotation --storage-engine hadoop --database opencga_platinum_platinum --load $file
+done
+```
+
 
 ### Querying variants
 And we are done! At this point we will be ready to query variants. Here are some examples commands:

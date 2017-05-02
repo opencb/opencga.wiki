@@ -22,8 +22,8 @@ For more detailed information about the Java data models you can browse the **so
   * [**Tool**](#tool)
     * Manifest
 
-<a href="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png">
-<img src="https://www.lucidchart.com/publicSegments/view/1b52eed0-51be-4335-aa19-dc11d9bc47f0/image.png" width="70%">
+<a href="https://www.lucidchart.com/publicSegments/view/88c395fa-7372-4e27-91a5-b2a2ede458bb/image.png">
+<img src="https://www.lucidchart.com/publicSegments/view/88c395fa-7372-4e27-91a5-b2a2ede458bb/image.png" width="70%">
 </a>
 
 <!--(

@@ -36,7 +36,7 @@ chr1   101     T       C
 
  * Indels and empty alleles
 
-Insertions and deletions are represented with empty alleles when are not mix with SNVs
+Variants in OpenCB does not require any "context base", i.e. allows empty alleles for reference or alternate. Insertions and deletions are represented with an empty alleles for the reference or alternate.
 
 Deletion of one base `T` at position 101
 ```
@@ -58,12 +58,10 @@ chr1   201     A       CA
 chr1   201     -       C
 ```
 
-An Indel with SNVs are those that reference and alternative are not empty and with different size, like `100:ATC:GC` which will be normalized as `100:AT:G`
-
  * Ambiguous trimming and left alignment
 
-It may happen, in case of deletion or insertion in a region of repeated nucleotides, that the trimming operation can be done in more than one way, and determine the position of the indel is ambiguous.
-In this example we can find that there are four possible ways of normalize the variant:
+It may happen that, in case of deletion or insertion in a region of repeated nucleotides, the trimming operation can be done in multiple ways, and determining the position of the INDEL is ambiguous.
+In this example we can find that there are four possible ways for normalize the variant:
 
 ```
 chr1   100     CTCTCA  CTCA
@@ -81,6 +79,13 @@ We guarantee the left alignment by performing first the right trimming. This var
 ```
 chr1   100     CT      -
 ```
+
+ * Left alignment 🚧 
+
+In order to make a correct left alignment, we need the whole reference genome. OpenCB does not support this operation, but may be supported in the future.
+
+
+
 <!--
  * Other examples:
 
@@ -117,13 +122,13 @@ chr1   100     A       T      0/0    0/1    0/1    1|0    ./1
 ##### Multi-allelic split:
 
  * Split multiallelic variants
- * Modify genotypes
+ * Reorder genotypes
 
 ```
-chr1   100     A       T,C    0/0    0/1    2/1
+chr1   100     A     GT:AD  T,C    0/0:40,1,0    0/1:19,20,1    2/1:0:20,22
 ```
 
 ```
-chr1   100     A       T,C    0/0    0/1    2/1
-chr1   100     A       C,T    0/0    0/2    1/2
+chr1   100     A     GT:AD  T,C    0/0:40,1,0    0/1:19,20,1    2/1:0,20,22
+chr1   100     A     GT:AD  C,T    0/0:40,0,1    0/2:19,1,20    1/2:0,22,20
 ```

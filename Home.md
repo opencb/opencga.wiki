@@ -1,4 +1,6 @@
 
+# Documentation has been moved to http://docs.opencb.org/display/opencga
+
 OpenCGA is an open-source project that aims to provide a _Big Data_ **storage engine and analysis framework** for genomic scale data analysis of hundreds of terabytes or even petabytes. For users, its main features will include uploading and downloading files to a repository, storing their information in a generic way (non-dependant of the original file-format) and retrieving this information efficiently. For developers, it will be a platform for **supporting the most used bioinformatics file formats** and accelerating the development of visualization and analysis applications.
 
 There already exist some platforms with the same objectives as OpenCGA. However, they are focused on representing strictly the information from the files they stored. OpenCGA, on the other side, not only includes this information, but its **generic databases** include extra fields of interest and allow to **combine data from different studies** seamlessly.
